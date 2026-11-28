@@ -31,15 +31,13 @@ html,body{overflow-x:clip}
 .wedding-date{font:clamp(28px,3.5vw,52px)/1.1 Georgia;margin:3px 0 10px}
 .scroll-details{display:inline-block;margin-top:24px}
 .wedding-card::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#10282588,#102825e8),var(--art) center 75%/cover;z-index:-1}
-.illustrated-front,.illustrated-reverse{background:var(--art) 15% center/auto 100% no-repeat,linear-gradient(90deg,#102825d9,#152f2bec),var(--art) center 75%/cover}
+.illustrated-front{background:var(--art) 15% center/auto 100% no-repeat,linear-gradient(90deg,#102825d9,#152f2bec),var(--art) center 75%/cover}
 .front-lettering,.reverse-lettering{margin-left:50%;padding:20px 6vw}
-.section,.closing{background-color:#102826;background-image:linear-gradient(90deg,#122a27aa,#122a27ee 25%,#122a27f2 74%,#122a27ad),var(--art);background-size:cover;background-position:center,center 72%;border-color:#ad895b50}
-.section:nth-of-type(even){background-position:center,center 25%}
 .section h2,.farewell,.signature{color:var(--gold)}.star-rule{color:var(--gold);margin:14px auto}
 .hero-next,.button,.sound-toggle{color:var(--ink);background:#1b332f;border:1px solid var(--line);border-radius:3px}
 #names:focus{outline:none}
 @media(max-width:730px) and (orientation:portrait){
-  .illustrated-front,.illustrated-reverse{background:var(--art) center/100% 100% no-repeat}
+  .illustrated-front{background:var(--art) center/100% 100% no-repeat}
   .illustrated-front,.illustrated-reverse{display:flex;align-items:stretch;justify-content:center}
   .front-lettering,.reverse-lettering{align-self:flex-end;margin:0 0 max(8svh,env(safe-area-inset-bottom));min-height:37svh;padding:8px 6vw;width:100%;box-sizing:border-box}
   .front-title{font-size:clamp(48px,13vw,83px);margin:12px 0}
@@ -47,5 +45,16 @@ html,body{overflow-x:clip}
   .reverse-lettering .wedding-date{font-size:clamp(24px,6vw,40px)}
   .scroll-details{margin-top:13px}
 }
-@media(max-width:730px){.details-layout,.rsvp-layout{grid-template-columns:1fr}.section,.closing{background-image:linear-gradient(#0e2523e3,#102825df),var(--art);background-size:cover}.sound-toggle{bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(max-width:730px){.details-layout,.rsvp-layout{grid-template-columns:1fr}.sound-toggle{bottom:max(10px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-sheet.turning{transition:none}}
+
+:root{--reverse-art:url("images/gilded-reverse.jpg")}
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#102826 var(--reverse-art) center/100% 100% no-repeat}
+.wedding-card,.section,.closing,nav{background:transparent}
+.wedding-card::before{display:none}
+.illustrated-reverse{background:#102826 var(--reverse-art) center/100% 100% no-repeat}
+.reverse-lettering{align-self:center;justify-self:center;margin:0 auto;padding:28px 7vw;min-height:0}
+.reply-card{background-image:var(--reverse-art)}
+.touch-hint{display:inline-block;padding:9px 34px;border:1px solid #d9b471;border-radius:2px;background:#122a25e8}
+.section-inner{background:radial-gradient(ellipse closest-side,#0b221fc4 45%,transparent 100%)}
