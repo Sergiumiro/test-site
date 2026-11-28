@@ -22,7 +22,6 @@ html,body{overflow-x:clip}
 .illustrated-front:focus-visible{outline-offset:-6px}
 .illustrated-reverse{position:relative;display:grid;align-items:center;transform:translateZ(.1px)}
 .front-lettering,.reverse-lettering{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.front-title{font:clamp(60px,7vw,120px)/1.15 var(--script);color:var(--gold);margin:12px 0 22px}
 .touch-hint,.scroll-details{color:#edd3a1;font:15px/1.6 Georgia,serif;text-decoration:none;border-bottom:1px solid #b99b66;padding:4px 0}
 .touch-hint span,.scroll-details span{margin-left:10px;color:var(--gold)}
 .hero-intro,.wedding-city{font:11px/1.5 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;margin:0}
@@ -36,16 +35,15 @@ html,body{overflow-x:clip}
 .section h2,.farewell,.signature{color:var(--gold)}.star-rule{color:var(--gold);margin:14px auto}
 .hero-next,.button,.sound-toggle{color:var(--ink);background:#1b332f;border:1px solid var(--line);border-radius:3px}
 #names:focus{outline:none}
-@media(max-width:730px) and (orientation:portrait){
+@media all {
   .illustrated-front{background:var(--art) center/100% 100% no-repeat}
   .illustrated-front,.illustrated-reverse{display:flex;align-items:stretch;justify-content:center}
   .front-lettering,.reverse-lettering{align-self:flex-end;margin:0 0 max(8svh,env(safe-area-inset-bottom));min-height:37svh;padding:8px 6vw;width:100%;box-sizing:border-box}
-  .front-title{font-size:clamp(48px,13vw,83px);margin:12px 0}
   .reverse-lettering h1{font-size:clamp(44px,11vw,76px);margin:10px 0}
   .reverse-lettering .wedding-date{font-size:clamp(24px,6vw,40px)}
   .scroll-details{margin-top:13px}
 }
-@media(max-width:730px){.details-layout,.rsvp-layout{grid-template-columns:1fr}.sound-toggle{bottom:max(10px,env(safe-area-inset-bottom))}}
+.details-layout,.rsvp-layout{grid-template-columns:1fr}.sound-toggle{bottom:max(10px,env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-sheet.turning{transition:none}}
 
 :root{--reverse-art:url("images/gilded-reverse.jpg")}
@@ -58,3 +56,27 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .reply-card{background-image:var(--reverse-art)}
 .touch-hint{display:inline-block;padding:9px 34px;border:1px solid #d9b471;border-radius:2px;background:#122a25e8}
 .section-inner{background:radial-gradient(ellipse closest-side,#0b221fc4 45%,transparent 100%)}
+.front-lettering{gap:18px}
+@media (min-width:441px){
+  html{
+    --invite-width:min(440px,max(320px,50svh));
+    background-color:#0a1c20;
+    background-image:
+      radial-gradient(ellipse 1px 4px at 53px 86px,#dbb875 30%,transparent 100%),
+      radial-gradient(ellipse 4px 1px at 53px 86px,#dbb875 30%,transparent 100%),
+      radial-gradient(circle at 37px 41px,#e1bf84 0 .8px,transparent 1.4px),
+      radial-gradient(circle at 88px 57px,#a8c2b9 0 .6px,transparent 1.2px),
+      radial-gradient(circle at 17px 92px,#d9ad7080 0 1px,transparent 1.7px),
+      radial-gradient(ellipse at 50% 35%,#284540 0%,#112b2c 48%,#08191d 100%);
+    background-size:321px 247px,321px 247px,151px 113px,107px 179px,223px 139px,100% 100%;
+    background-attachment:fixed;
+  }
+  body{width:var(--invite-width);min-height:100svh;margin-inline:auto;box-shadow:0 0 52px #0006}
+  body::before{width:var(--invite-width);margin-inline:auto}
+  .section,.closing{padding:58px 26px}
+  h2,.farewell{font-size:48px}
+  .front-lettering,.reverse-lettering{padding-inline:20px}
+  .reverse-lettering h1{font-size:52px}
+  .reverse-lettering .wedding-date{font-size:30px}
+  .sound-toggle{right:calc((100% - var(--invite-width)) / 2 + 12px)}
+}
