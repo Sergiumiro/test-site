@@ -15,34 +15,26 @@
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
-<div class="veil" id="tarot-cover" hidden>
-  <div class="reading">
-    <div class="reading-text">
-      <p class="overline"><span aria-hidden="true">✧</span> Свадебное приглашение</p>
-      <h2><span data-copy="first">Сергей</span><em>и</em><span data-copy="second">Юлия</span></h2>
-      <div class="star-rule" aria-hidden="true">✦</div>
-      <p class="reading-date"><span data-copy="date">6 августа</span> · <span data-copy="city">Екатеринбург</span></p>
-    </div>
-    <button class="draw-card" id="open-invitation" type="button" aria-label="Перевернуть карту и открыть приглашение">
-      <span class="card-turn" aria-hidden="true">
-        <span class="card-face sky-face"></span>
-        <span class="card-face lovers-face"><span class="arcana-number">VI</span><span class="card-moons">☾ ✦ ☽</span><span class="lovers-title">Влюблённые</span><span class="lovers-names">Сергей и Юлия</span><span class="card-bottom">✧</span></span>
-      </span>
-      <span class="draw-label"><b aria-hidden="true">✧</b> Перевернуть карту</span>
-    </button>
-  </div>
-</div><button class="sound-toggle" id="sound-toggle" type="button" aria-label="Музыка" aria-pressed="false" hidden><span aria-hidden="true">♪</span><span id="sound-label">Включить музыку</span></button>
+<button class="sound-toggle" id="sound-toggle" type="button" aria-label="Музыка" aria-pressed="false" hidden><span aria-hidden="true">♪</span><span id="sound-label">Включить музыку</span></button>
 <main id="main">
-<section class="hero" id="top" tabindex="-1" aria-labelledby="names">
-  
-  <div class="hero-copy">
-    <p class="hero-intro">Приглашение на свадьбу</p>
-    <h1 id="names"><span data-copy="first">Сергей</span><i>&amp;</i><span data-copy="second">Юлия</span></h1>
-    <div class="date"><span data-copy="date">6 августа</span><span data-copy="city">Екатеринбург</span></div>
-    <p class="hero-message">Будем счастливы разделить этот день с вами.</p>
-    <a href="#details" class="hero-next">Детали свадьбы <span aria-hidden="true">↓</span></a>
+<section class="wedding-card" id="top" aria-labelledby="names">
+  <div class="card-sheet" id="card-sheet">
+    <button type="button" id="open-invitation" class="illustrated-front" hidden>
+      <span class="front-lettering"><span class="hero-intro">Свадебное приглашение</span>
+        <span class="front-title">Влюблённые</span>
+        <span class="touch-hint">Перевернуть карту <span aria-hidden="true">✧</span></span>
+      </span>
+    </button>
+    <div class="illustrated-reverse" id="card-reverse">
+      <div class="reverse-lettering">
+        <p class="hero-intro">Свадебное приглашение</p>
+        <h1 id="names" tabindex="-1"><span data-copy="first">Сергей</span><i>и</i><span data-copy="second">Юлия</span></h1>
+        <p class="wedding-date" data-copy="date">6 августа</p>
+        <p class="wedding-city" data-copy="city">Екатеринбург</p>
+        <a href="#details" class="scroll-details">Детали свадьбы <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
   </div>
-
 </section>
 
 <nav aria-label="Разделы приглашения"><a href="#details">Детали</a><a href="#dress">Дресс-код</a><a href="#wishes">Подарки</a><a href="#rsvp">Ответить</a></nav><section id="details" class="section paper details" aria-labelledby="details-title">
