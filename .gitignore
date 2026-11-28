@@ -1,0 +1,6 @@
+dist/server/
+dist/.openai/
+.env
+.env.*
+!.env.example
+replies.sqlite*
