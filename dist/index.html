@@ -7,7 +7,7 @@
 <meta name="description" content="Приглашение на свадьбу Сергея и Юлии. 6 августа, Екатеринбург.">
 <meta property="og:title" content="Сергей и Юлия · Свадебное приглашение">
 <meta property="og:locale" content="ru_RU">
-<meta name="theme-color" content="#f4efe5">
+<meta name="theme-color" content="#14262b">
 <title>Сергей и Юлия · Свадебное приглашение</title>
 <link rel="stylesheet" href="/style.css">
 <script src="/config.js" defer></script>
@@ -15,16 +15,23 @@
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
-<div class="cover" id="pearl-cover" hidden>
-  <div class="folio"><div class="letter-copy">
-    <span class="letter-kicker">Свадебное приглашение</span>
-    <h2><span data-copy="first">Сергей</span><i>и</i><span data-copy="second">Юлия</span></h2>
-    <div class="letter-rule" aria-hidden="true">✧</div>
-    <p class="letter-date"><span data-copy="date">6 августа</span><br><span data-copy="city">Екатеринбург</span></p>
-    <button id="open-invitation" class="unseal" type="button">Открыть приглашение <span aria-hidden="true">→</span></button>
-  </div><button class="envelope-art" type="button" aria-label="Снять золотую печать и открыть приглашение"><span aria-hidden="true">СЮ</span></button></div>
-</div>
-<button class="sound-toggle" id="sound-toggle" type="button" aria-label="Музыка" aria-pressed="false" hidden><span aria-hidden="true">♪</span><span id="sound-label">Включить музыку</span></button>
+<div class="veil" id="tarot-cover" hidden>
+  <div class="reading">
+    <div class="reading-text">
+      <p class="overline"><span aria-hidden="true">✧</span> Свадебное приглашение</p>
+      <h2><span data-copy="first">Сергей</span><em>и</em><span data-copy="second">Юлия</span></h2>
+      <div class="star-rule" aria-hidden="true">✦</div>
+      <p class="reading-date"><span data-copy="date">6 августа</span> · <span data-copy="city">Екатеринбург</span></p>
+    </div>
+    <button class="draw-card" id="open-invitation" type="button" aria-label="Перевернуть карту и открыть приглашение">
+      <span class="card-turn" aria-hidden="true">
+        <span class="card-face sky-face"></span>
+        <span class="card-face lovers-face"><span class="arcana-number">VI</span><span class="card-moons">☾ ✦ ☽</span><span class="lovers-title">Влюблённые</span><span class="lovers-names">Сергей и Юлия</span><span class="card-bottom">✧</span></span>
+      </span>
+      <span class="draw-label"><b aria-hidden="true">✧</b> Перевернуть карту</span>
+    </button>
+  </div>
+</div><button class="sound-toggle" id="sound-toggle" type="button" aria-label="Музыка" aria-pressed="false" hidden><span aria-hidden="true">♪</span><span id="sound-label">Включить музыку</span></button>
 <main id="main">
 <section class="hero" id="top" tabindex="-1" aria-labelledby="names">
   
@@ -61,13 +68,13 @@
 <section id="dress" class="section paper centered" aria-labelledby="dress-title">
   <div class="section-inner narrow">
     <h2 id="dress-title">Дресс-код</h2>
-    <img class="attire-art decor" data-shift="-16" src="/images/pearl-attire.png" alt="" loading="lazy">
+    <div class="star-rule" aria-hidden="true">☾ ✧ ☽</div>
     <p data-copy="dress">Будем рады, если вы добавите в образ один из оттенков нашей палитры.</p>
     <ul class="swatches" aria-label="Предлагаемые оттенки">
-      <li><span style="--swatch:#182533"></span>Чернильный</li>
-      <li><span style="--swatch:#582b35"></span>Винный</li>
-      <li><span style="--swatch:#8193a5"></span>Дымчато-голубой</li>
-      <li><span style="--swatch:#b7b8b5"></span>Серебристый</li>
+      <li><span style="--swatch:#14262b"></span>Ночное небо</li>
+      <li><span style="--swatch:#37545a"></span>Морская глубина</li>
+      <li><span style="--swatch:#84918a"></span>Дымчатый шалфей</li>
+      <li><span style="--swatch:#e8bc78"></span>Старинное золото</li>
     </ul>
   </div>
 </section>
@@ -94,11 +101,11 @@
     <div><h2 id="rsvp-title">Подтвердите присутствие</h2><p data-copy="deadline">Срок ответа сообщим ближе к дате.</p></div>
     <details class="reply-letter">
       <summary>
-        <span class="reply-envelope decor" data-shift="13" aria-hidden="true">
-          <span class="reply-flap"></span><span class="reply-pocket"></span><span class="reply-stamp">С &amp; Ю</span>
+        <span class="reply-card decor" data-shift="13" aria-hidden="true">
+          <span class="reply-orbit"></span><span class="reply-star"></span><span class="reply-stamp">С &amp; Ю</span>
         </span>
-        <span class="reply-label-closed">Открыть конверт</span>
-        <span class="reply-label-open">Закрыть конверт</span>
+        <span class="reply-label-closed">Открыть карту ответа</span>
+        <span class="reply-label-open">Закрыть карту ответа</span>
       </summary>
     <form id="guest-form" aria-describedby="form-status">
       <fieldset id="guest-fields" disabled>
