@@ -58,7 +58,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .section-inner{background:radial-gradient(ellipse closest-side,#0b221fc4 45%,transparent 100%)}
 .front-lettering{gap:18px}
 @media (min-width:441px){
-  html{
+  html:root{
     --invite-width:min(440px,max(320px,50svh));
     background-color:#0a1c20;
     background-image:
