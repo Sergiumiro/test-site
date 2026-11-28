@@ -143,42 +143,46 @@ if (AudioContextClass) {
   soundToggle.addEventListener('click', () => { void setMusic(!musicPlaying); });
 }
 
-const tarotCover = document.getElementById('tarot-cover');
-const invitationOpener = document.getElementById('open-invitation');
-const invitation = document.getElementById('top');
+const sheet = document.getElementById('card-sheet');
+const opener = document.getElementById('open-invitation');
+const reverse = document.getElementById('card-reverse');
+const details = document.querySelectorAll('#top ~ *, footer');
+
+function showDetails() {
+  details.forEach(section => { section.inert = false; });
+  document.body.classList.remove('invitation-closed');
+  reverse.inert = false;
+  opener.hidden = true;
+  document.getElementById('names').focus({preventScroll: true});
+}
 
 if (!location.hash) {
-  tarotCover.hidden = false;
+  opener.hidden = false;
+  sheet.classList.add('face-down');
+  reverse.inert = true;
+  details.forEach(section => { section.inert = true; });
   document.body.classList.add('invitation-closed');
-  document.querySelectorAll('main, footer').forEach(element => { element.inert = true; });
-  invitationOpener.focus({preventScroll: true});
+  opener.focus({preventScroll: true});
 }
 
-let openingInvitation = false;
-function finishOpening() {
-  tarotCover.hidden = true;
-  document.body.classList.remove('invitation-closed');
-  document.querySelectorAll('main, footer').forEach(element => { element.inert = false; });
-  invitation.focus({preventScroll: true});
-  invitation.scrollIntoView({behavior: 'instant'});
-}
-invitationOpener.addEventListener('click', () => {
-  if (openingInvitation) return;
-  openingInvitation = true;
+opener.addEventListener('click', () => {
+  opener.disabled = true;
   void setMusic(true);
   if (reducedMotion.matches) {
-    finishOpening();
+    sheet.classList.remove('face-down');
+    showDetails();
     return;
   }
-  tarotCover.classList.add('is-opening');
-  invitation.classList.add('tarot-reveal');
-  const fallback = setTimeout(finishOpening, 2600);
-  tarotCover.addEventListener('animationend', event => {
-    if (event.target !== tarotCover || event.animationName !== 'tarot-cover-out') return;
-    clearTimeout(fallback);
-    finishOpening();
-  });
-});
+  const timer = setTimeout(showDetails, 1200);
+  sheet.addEventListener('transitionend', event => {
+    if (event.target === sheet && event.propertyName === 'transform') {
+      clearTimeout(timer);
+      showDetails();
+    }
+  }, {once: true});
+  sheet.classList.add('turning');
+  sheet.classList.remove('face-down');
+}, {once: true});
 const moving = [...document.querySelectorAll('[data-shift]')].map(image => ({
   image, section: image.closest('section'), distance: Number(image.dataset.shift),
 }));
