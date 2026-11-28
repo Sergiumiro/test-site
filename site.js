@@ -143,20 +143,20 @@ if (AudioContextClass) {
   soundToggle.addEventListener('click', () => { void setMusic(!musicPlaying); });
 }
 
-const pearlCover = document.getElementById('pearl-cover');
+const tarotCover = document.getElementById('tarot-cover');
 const invitationOpener = document.getElementById('open-invitation');
 const invitation = document.getElementById('top');
 
 if (!location.hash) {
-  pearlCover.hidden = false;
+  tarotCover.hidden = false;
   document.body.classList.add('invitation-closed');
   document.querySelectorAll('main, footer').forEach(element => { element.inert = true; });
   invitationOpener.focus({preventScroll: true});
 }
-document.querySelector('.envelope-art').addEventListener('click', () => invitationOpener.click());
+
 let openingInvitation = false;
 function finishOpening() {
-  pearlCover.hidden = true;
+  tarotCover.hidden = true;
   document.body.classList.remove('invitation-closed');
   document.querySelectorAll('main, footer').forEach(element => { element.inert = false; });
   invitation.focus({preventScroll: true});
@@ -170,11 +170,11 @@ invitationOpener.addEventListener('click', () => {
     finishOpening();
     return;
   }
-  pearlCover.classList.add('is-opening');
+  tarotCover.classList.add('is-opening');
   invitation.classList.add('tarot-reveal');
-  const fallback = setTimeout(finishOpening, 2100);
-  pearlCover.addEventListener('animationend', event => {
-    if (event.target !== pearlCover || event.animationName !== 'tarot-cover-out') return;
+  const fallback = setTimeout(finishOpening, 2600);
+  tarotCover.addEventListener('animationend', event => {
+    if (event.target !== tarotCover || event.animationName !== 'tarot-cover-out') return;
     clearTimeout(fallback);
     finishOpening();
   });
