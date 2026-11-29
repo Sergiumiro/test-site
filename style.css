@@ -10,7 +10,7 @@ nav,.wine,.gallery{background:#213a40}nav{border-block:1px solid #b899634f}.sect
 .reply-card{display:grid;place-items:center;width:55px;height:85px;border:1px solid var(--gold);border-radius:4px;background:#14252b var(--art) center/cover}
 .reply-card .reply-stamp{font:18px var(--script);margin:0;background:#14262be6;border-radius:50%;padding:2px 5px}.reply-orbit,.reply-star{display:none}
 input[name=name],#reply-message{background:#10242a;color:var(--ink);border:1px solid var(--line)}#reply-message{width:100%;padding:10px;font:inherit}input{accent-color:var(--gold)}.footer-seal{color:var(--gold)}
-:root{--art:url("images/sun-and-moon.jpg");--gold:#e6bd80;--night:#102826}
+:root{--art:url("images/engraved-heavens.jpg");--gold:#e6bd80;--night:#102826}
 html,body{overflow-x:clip}
 .invitation-closed #top ~ *,.invitation-closed footer{display:none}
 .wedding-card{position:relative;perspective:1800px;text-align:center;background:#102826;isolation:isolate}
@@ -113,3 +113,10 @@ body{background:transparent}
 .card-sheet,.illustrated-front,.illustrated-reverse{min-height:calc(100svh - 2 * var(--card-gap))}
 .illustrated-front,.illustrated-reverse{border-radius:32px;box-shadow:inset 0 0 0 1px #b39c702c}
 .illustrated-reverse::after{display:none}
+.front-lettering{position:absolute;inset:52% 0 auto;min-height:0;margin:0;padding:0 8%;gap:14px}
+.front-lettering .hero-intro{color:#f2d6a4}
+.front-lettering .touch-hint{border-radius:3px;padding:9px 28px;letter-spacing:.06em}
+.illustrated-reverse{
+  background-image:linear-gradient(to bottom,rgba(9,24,26,.18),rgba(9,24,26,.95) 32%,rgba(9,24,26,.94) 68%,rgba(9,24,26,.15)),var(--art);
+  background-size:100% 100%;background-position:center;background-repeat:no-repeat
+}
