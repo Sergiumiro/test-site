@@ -51,8 +51,9 @@
   <div class="section-inner narrow venue-copy">
     <h2 id="venue-title">Площадка и маршрут</h2>
     <p class="venue-city" data-copy="city">Екатеринбург</p>
-    <p data-copy="venue">Название площадки и точный адрес уточним ближе к дате.</p>
-    <a id="route-link" class="button outline" hidden>Открыть маршрут <span aria-hidden="true">↗</span></a>
+    <p data-copy="venue">ул. Шейнкмана, 110А / ул. Московская, 131</p>
+    <iframe class="venue-map" title="Яндекс Карты — площадка свадьбы, улица Шейнкмана, 110А" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=60.587979%2C56.822641&amp;z=17&amp;pt=60.587979%2C56.822641%2Cpm2rdm"></iframe>
+    <a id="route-link" class="button outline" href="https://yandex.ru/maps/?rtext=~56.822641%2C60.587979" target="_blank" rel="noopener">Построить маршрут <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
@@ -89,15 +90,7 @@
 
 <section id="rsvp" class="section rsvp paper" aria-labelledby="rsvp-title">
   <div class="section-inner rsvp-layout">
-    <div><h2 id="rsvp-title">Подтвердите присутствие</h2><p data-copy="deadline">Срок ответа сообщим ближе к дате.</p></div>
-    <details class="reply-letter">
-      <summary>
-        <span class="reply-card decor" data-shift="13" aria-hidden="true">
-          <span class="reply-orbit"></span><span class="reply-star"></span><span class="reply-stamp">С &amp; Ю</span>
-        </span>
-        <span class="reply-label-closed">Открыть карту ответа</span>
-        <span class="reply-label-open">Закрыть карту ответа</span>
-      </summary>
+    <div class="guest-star"><span aria-hidden="true">☾ ✦ ☽</span><h2 id="rsvp-title">Ваша звезда на нашем небе</h2><p>Будете с нами 6 августа?</p><p data-copy="deadline">Срок ответа сообщим ближе к дате.</p></div>
     <form id="guest-form" aria-describedby="form-status">
       <fieldset id="guest-fields" disabled>
         <legend class="sr-only">Подтверждение присутствия</legend>
@@ -112,6 +105,12 @@
       </fieldset>
       <p id="form-status" role="status" aria-live="polite">Приём ответов пока закрыт.</p>
     </form>
+    <details class="evening-plan">
+      <summary>Программа и рассадка</summary>
+      <h3>Программа вечера</h3>
+      <p>Расписание появится здесь ближе к свадьбе.</p>
+      <h3>Рассадка гостей</h3>
+      <p>Здесь появится схема столов.</p>
     </details>
   </div>
 </section>
