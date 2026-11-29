@@ -149,6 +149,7 @@ const reverse = document.getElementById('card-reverse');
 const details = document.querySelectorAll('#top ~ *, footer');
 
 function showDetails() {
+  sheet.classList.remove('turning');
   details.forEach(section => { section.inert = false; });
   document.body.classList.remove('invitation-closed');
   reverse.inert = false;
@@ -173,9 +174,9 @@ opener.addEventListener('click', () => {
     showDetails();
     return;
   }
-  const timer = setTimeout(showDetails, 1200);
-  sheet.addEventListener('transitionend', event => {
-    if (event.target === sheet && event.propertyName === 'transform') {
+  const timer = setTimeout(showDetails, 1650);
+  sheet.addEventListener('animationend', event => {
+    if (event.target === sheet && event.animationName === 'draw-and-turn') {
       clearTimeout(timer);
       showDetails();
     }
