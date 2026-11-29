@@ -46,10 +46,10 @@ html,body{overflow-x:clip}
 .details-layout,.rsvp-layout{grid-template-columns:1fr}.sound-toggle{bottom:max(10px,env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card-sheet.turning{animation:none}}
 
-:root{--reverse-art:url("images/gilded-reverse.jpg")}
+:root{--reverse-art:url("images/lunar-reverse.jpg")}
 body{position:relative;isolation:isolate}
-body{background:#172b2b}
-.wedding-card{overflow:clip;background:#142828}.section,.closing,nav{background:#172b2b}
+body{background:transparent}
+.wedding-card{overflow:clip;background:transparent}.section,.closing,nav{background:#172b2b}
 .wedding-card::before{display:none}
 .illustrated-reverse{background:#102826 var(--reverse-art) center/100% 100% no-repeat}
 .reverse-lettering{align-self:center;justify-self:center;margin:0 auto;padding:28px 7vw;min-height:0}
@@ -71,7 +71,7 @@ body{background:#172b2b}
     background-size:321px 247px,321px 247px,151px 113px,107px 179px,223px 139px,100% 100%;
     background-attachment:fixed;
   }
-  body{width:var(--invite-width);min-height:100svh;margin-inline:auto;box-shadow:0 0 52px #0006}
+  body{width:var(--invite-width);min-height:100svh;margin-inline:auto}
 
   .section,.closing{padding:58px 26px}
   h2,.farewell{font-size:48px}
@@ -109,3 +109,7 @@ body{background:#172b2b}
   83%{transform:rotateY(-4deg) scale(.89)}
   100%{transform:rotateY(0) scale(1)}
 }
+.wedding-card{--card-gap:clamp(5px,1svh,10px);padding-block:var(--card-gap)}
+.card-sheet,.illustrated-front,.illustrated-reverse{min-height:calc(100svh - 2 * var(--card-gap))}
+.illustrated-front,.illustrated-reverse{border-radius:32px;box-shadow:inset 0 0 0 1px #b39c702c}
+.illustrated-reverse::after{display:none}
