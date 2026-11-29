@@ -1,3 +1,4 @@
+:root{--star-field:url("images/quiet-stars.jpg")}
 @font-face{font-family:Wedding;src:url("GreatVibes-Regular.ttf");font-display:swap}
 :root{--ink:#453b33;--line:#bcab8d;--paper:#faf6ec;--script:Wedding,Georgia,serif;color:var(--ink);background:var(--paper);font:18px/1.6 Georgia,serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body,figure,dl,dd{margin:0}a{color:inherit}button,input{font:inherit}button,summary{cursor:pointer}img{max-width:100%;display:block}[hidden]{display:none!important}.sr-only,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.skip:focus{position:fixed;top:0;z-index:20;background:white}.invitation-closed{overflow:hidden}.invitation-closed .sound-toggle{visibility:hidden}
@@ -49,7 +50,7 @@ html,body{overflow-x:clip}
 :root{--reverse-art:url("images/lunar-reverse.jpg")}
 body{position:relative;isolation:isolate}
 body{background:transparent}
-.wedding-card{overflow:clip;background:transparent}.section,.closing,nav{background:#172b2b url("images/quiet-paper.jpg") center/100% auto repeat-y}
+.wedding-card{overflow:clip;background:transparent}.section,.closing,nav{background:linear-gradient(#12292aab,#12292aab),#172b2b var(--star-field) center/640px auto repeat}
 .wedding-card::before{display:none}
 .illustrated-reverse{background:#102826 var(--reverse-art) center/100% 100% no-repeat}
 .reverse-lettering{align-self:center;justify-self:center;margin:0 auto;padding:28px 7vw;min-height:0}
@@ -61,7 +62,7 @@ body{background:transparent}
   html:root{
     --invite-width:min(440px,max(320px,50svh));
     background:#0a1c20 linear-gradient(#071a1b29,#071a1b29) center/cover fixed;
-    background-image:linear-gradient(#071a1b29,#071a1b29),url("images/etched-night.jpg");
+    background-image:linear-gradient(#071a1b29,#071a1b29),var(--star-field);
   }
   body{width:var(--invite-width);min-height:100svh;margin-inline:auto}
 
