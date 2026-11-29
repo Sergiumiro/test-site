@@ -80,3 +80,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   .reverse-lettering .wedding-date{font-size:30px}
   .sound-toggle{right:calc((100% - var(--invite-width)) / 2 + 12px)}
 }
+.venue-map{display:block;width:100%;height:245px;border:1px solid var(--line);border-radius:4px;margin:20px 0 14px;background:#19302e}
+.venue-copy .button{display:inline-block;padding:9px 18px;text-decoration:none}
+.guest-star{text-align:center}.guest-star>span{display:block;margin-bottom:14px;color:var(--gold);letter-spacing:.3em}
+.evening-plan{border-block:1px solid var(--line);padding:0 4px}
+.evening-plan summary{padding:16px 0;color:var(--gold);cursor:pointer}
+.evening-plan h3{font:normal 22px Georgia;margin:14px 0 5px}
+.evening-plan p{font-size:16px}
