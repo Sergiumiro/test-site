@@ -49,7 +49,7 @@ html,body{overflow-x:clip}
 :root{--reverse-art:url("images/lunar-reverse.jpg")}
 body{position:relative;isolation:isolate}
 body{background:transparent}
-.wedding-card{overflow:clip;background:transparent}.section,.closing,nav{background:#172b2b}
+.wedding-card{overflow:clip;background:transparent}.section,.closing,nav{background:#172b2b url("images/quiet-paper.jpg") center/100% auto repeat-y}
 .wedding-card::before{display:none}
 .illustrated-reverse{background:#102826 var(--reverse-art) center/100% 100% no-repeat}
 .reverse-lettering{align-self:center;justify-self:center;margin:0 auto;padding:28px 7vw;min-height:0}
@@ -60,16 +60,8 @@ body{background:transparent}
 @media (min-width:441px){
   html:root{
     --invite-width:min(440px,max(320px,50svh));
-    background-color:#0a1c20;
-    background-image:
-      radial-gradient(ellipse 1px 4px at 53px 86px,#dbb875 30%,transparent 100%),
-      radial-gradient(ellipse 4px 1px at 53px 86px,#dbb875 30%,transparent 100%),
-      radial-gradient(circle at 37px 41px,#e1bf84 0 .8px,transparent 1.4px),
-      radial-gradient(circle at 88px 57px,#a8c2b9 0 .6px,transparent 1.2px),
-      radial-gradient(circle at 17px 92px,#d9ad7080 0 1px,transparent 1.7px),
-      radial-gradient(ellipse at 50% 35%,#284540 0%,#112b2c 48%,#08191d 100%);
-    background-size:321px 247px,321px 247px,151px 113px,107px 179px,223px 139px,100% 100%;
-    background-attachment:fixed;
+    background:#0a1c20 linear-gradient(#071a1b29,#071a1b29) center/cover fixed;
+    background-image:linear-gradient(#071a1b29,#071a1b29),url("images/etched-night.jpg");
   }
   body{width:var(--invite-width);min-height:100svh;margin-inline:auto}
 
