@@ -279,3 +279,10 @@ body:has(.invitation-deck) main{min-height:0;overflow:hidden}
 body:has(.invitation-deck) .invitation-footer{display:block;position:relative;padding:4px 58px max(6px,env(safe-area-inset-bottom)) 8px}
 .invitation-footer .footer-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0}
 .footer-nav a{min-height:34px}
+
+@media(min-width:441px){
+  body:has(.invitation-deck){overflow:visible;grid-template-columns:minmax(0,1fr)}
+  body:has(.invitation-deck) main{width:100vw;justify-self:center}
+  .wedding-card:has(.invitation-deck){overflow:visible}
+  .invitation-deck{width:calc(var(--invite-width) * .9)}
+}
