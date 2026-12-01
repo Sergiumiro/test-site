@@ -158,7 +158,7 @@ h2,.farewell{font-size:clamp(25px,6.8vw,33px);line-height:1.22}
 .planet-controls button{width:44px;height:44px;color:#ecd3a4;font-size:25px;border:1px solid #927d56;border-radius:50%;background:#102534}
 .planet-controls button:disabled{opacity:.35}
 .reply-dust{position:relative;height:0;pointer-events:none}
-.reply-dust span{position:absolute;left:45%;top:0;color:#f2cc7d;opacity:0;animation:reply-spark 1s ease-out both}
+.reply-dust span{position:absolute;left:45%;top:0;color:#f2cc7d;opacity:0;animation:reply-spark 2.6s ease-out both}
 .reply-dust.falling span{color:#abc3da}
 @keyframes reply-spark{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}
 
