@@ -2,7 +2,7 @@ import {mkdir, readdir, readFile, writeFile} from 'node:fs/promises';
 
 export async function build(root = new URL('./', import.meta.url)) {
   const dist = new URL('dist/', root);
-  const files = ['index.html', 'style.css', 'config.js', 'site.js', 'GreatVibes-Regular.ttf'];
+  const files = ['index.html', 'style.css', 'config.js', 'site.js', 'Ponomar-Regular.ttf'];
   const types = {
     html: 'text/html; charset=utf-8',
     css: 'text/css; charset=utf-8',
