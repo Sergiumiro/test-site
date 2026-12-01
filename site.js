@@ -98,45 +98,55 @@ function showMusicState() {
 
 }
 
-async function setMusic(enabled) {
-  const request = ++audioRequest;
-  if (enabled && !AudioContextClass) return;
-  try {
-    if (enabled) {
-      if (!audioContext) {
-        audioContext = new AudioContextClass();
-        volume = audioContext.createGain();
-        volume.gain.value = 0;
-        const dry = audioContext.createGain();
-        const delay = audioContext.createDelay(.32);
-        const echo = audioContext.createGain();
-        dry.gain.value = .83;
-        delay.delayTime.value = .21;
-        echo.gain.value = .17;
-        volume.connect(dry).connect(audioContext.destination);
-        volume.connect(delay).connect(echo).connect(audioContext.destination);
-      }
-      await audioContext.resume();
-      if (request !== audioRequest || audioContext.state !== 'running') return;
-      volume.gain.setTargetAtTime(.52, audioContext.currentTime, .24);
-      if (!scoreTimer) {
-        if (!nextPhrase) nextPhrase = audioContext.currentTime + .045;
-        scheduleMusic();
-        scoreTimer = setInterval(scheduleMusic, 350);
-      }
-    } else if (audioContext) {
-      volume.gain.setTargetAtTime(0, audioContext.currentTime, .12);
-      await audioContext.suspend();
-      if (request !== audioRequest) return;
-      clearInterval(scoreTimer);
-      scoreTimer = undefined;
-    }
-    musicPlaying = enabled;
-  } catch {
-    if (request === audioRequest) musicPlaying = false;
+function stopMusic() {
+  ++audioRequest;
+  clearInterval(scoreTimer);
+  scoreTimer = undefined;
+  nextPhrase = 0;
+  musicPlaying = false;
+  if (audioContext) {
+    volume.gain.cancelScheduledValues(audioContext.currentTime);
+    volume.gain.setValueAtTime(0, audioContext.currentTime);
+    volume.disconnect();
+    const previous = audioContext;
+    audioContext = undefined;
+    volume = undefined;
+    void previous.close().catch(() => {});
   }
   showMusicState();
 }
+
+async function setMusic(enabled) {
+  if (!enabled) { stopMusic(); return; }
+  if (!AudioContextClass || musicPlaying) return;
+  const request = ++audioRequest;
+  musicPlaying = true;
+  showMusicState();
+  try {
+    const context = new AudioContextClass();
+    audioContext = context;
+    volume = context.createGain();
+    volume.gain.value = 0;
+    const dry = context.createGain();
+    const delay = context.createDelay(.32);
+    const echo = context.createGain();
+    dry.gain.value = .83;
+    delay.delayTime.value = .21;
+    echo.gain.value = .17;
+    volume.connect(dry).connect(context.destination);
+    volume.connect(delay).connect(echo).connect(context.destination);
+    await context.resume();
+    if (request !== audioRequest) return;
+    volume.gain.setTargetAtTime(.52, context.currentTime, .24);
+    nextPhrase = context.currentTime + .045;
+    scheduleMusic();
+    scoreTimer = setInterval(scheduleMusic, 350);
+  } catch {
+    if (request === audioRequest) stopMusic();
+  }
+}
+addEventListener('pagehide', stopMusic);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); });
 
 if (AudioContextClass) {
   soundToggle.hidden = false;
@@ -154,10 +164,15 @@ function showDetails() {
   document.body.classList.remove('invitation-closed');
   reverse.inert = false;
   opener.hidden = true;
-  document.getElementById('names').focus({preventScroll: true});
+  const destination = document.getElementById(location.hash.slice(1));
+  if (destination && destination.closest('main') && destination.id !== 'top') {
+    destination.scrollIntoView({behavior:'instant'});
+  } else {
+    document.getElementById('names').focus({preventScroll:true});
+  }
 }
 
-if (!location.hash) {
+{
   opener.hidden = false;
   sheet.classList.add('face-down');
   reverse.inert = true;
@@ -168,21 +183,19 @@ if (!location.hash) {
 
 opener.addEventListener('click', () => {
   opener.disabled = true;
-  void setMusic(true);
-  if (reducedMotion.matches) {
-    sheet.classList.remove('face-down');
-    showDetails();
-    return;
-  }
-  const timer = setTimeout(showDetails, 1650);
-  sheet.addEventListener('animationend', event => {
-    if (event.target === sheet && event.animationName === 'draw-and-turn') {
-      clearTimeout(timer);
-      showDetails();
-    }
-  }, {once: true});
-  sheet.classList.add('turning');
+  const frames = [
+    {transform:'rotateY(-180deg)',offset:0},
+    {transform:'rotateY(-172deg) scale(.91)',offset:.18},
+    {transform:'rotateY(-90deg) scale(.84)',offset:.5},
+    {transform:'rotateY(-10deg) scale(.91)',offset:.82},
+    {transform:'rotateY(0)',offset:1}
+  ];
+  const flip = sheet.animate(reducedMotion.matches ? [{opacity:.65},{opacity:1}] : frames, {
+    duration:reducedMotion.matches ? 140 : 1320, easing:'ease-in-out'
+  });
   sheet.classList.remove('face-down');
+  flip.finished.then(showDetails, showDetails);
+  requestAnimationFrame(() => { if (!document.hidden) void setMusic(true); });
 }, {once: true});
 const moving = [...document.querySelectorAll('[data-shift]')].map(image => ({
   image, section: image.closest('section'), distance: Number(image.dataset.shift),
