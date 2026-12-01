@@ -175,18 +175,26 @@ opener.addEventListener('click', async () => {
   const top = document.getElementById('top');
   const deck = document.createElement('div');
   deck.className = 'invitation-deck';
-  const face = document.createElement('div');
-  face.className = 'information-card';
-  const content = document.createElement('div');
   const paging = document.createElement('div');
   paging.className = 'card-paging';
   paging.innerHTML = '<button type="button" aria-label="Предыдущая карта">‹</button><span aria-live="polite"></span><button type="button" aria-label="Следующая карта">›</button>';
   const [back, next] = paging.querySelectorAll('button');
   const pages = [reverse.querySelector('.reverse-lettering'), ...document.querySelectorAll('#main > .section:not([hidden])')];
+  const cards = pages.map(page => {
+    const card = document.createElement('div');
+    card.className = 'information-card';
+    card.append(page);
+    deck.append(card);
+    return card;
+  });
   let index = 0;
-  function renderCard(number) {
+  function renderCard(number, outgoing = null) {
     index = (number + pages.length) % pages.length;
-    pages.forEach((page,i) => { page.hidden = i !== index; });
+    cards.forEach((card,i) => {
+      card.hidden = i !== index && card !== outgoing;
+      card.inert = i !== index;
+    });
+    cards[index].append(paging);
     paging.querySelector('span').textContent = 'Карта ' + (index + 1) + ' из ' + pages.length;
     const heading = pages[index].querySelector('h1,h2');
     heading.tabIndex = -1;
@@ -194,9 +202,7 @@ opener.addEventListener('click', async () => {
     window.scrollTo({top:0,behavior:'instant'});
   }
   details.forEach(section => { section.inert = false; });
-  pages.forEach(page => content.append(page));
-  face.append(content,paging);
-  deck.append(face);
+
   top.replaceChildren(deck);
   document.body.classList.remove('invitation-closed');
   top.setAttribute('aria-label','Карты свадебного приглашения');
@@ -206,22 +212,35 @@ opener.addEventListener('click', async () => {
     if (changing || number === index) return;
     if (reducedMotion.matches) { renderCard(number); return; }
     changing = true;
-    const sign = number < index ? -1 : 1;
-    try {
-      await face.animate([
-        {transform:'none',opacity:1},
-        {transform:'translate(' + sign*6 + '%,12%) rotate(' + sign*6 + 'deg) scale(.93)',opacity:0}
-      ],{duration:260,easing:'ease-in'}).finished;
-      renderCard(number);
-      await face.animate([
-        {transform:'translateY(-3%) rotate(' + sign*-5 + 'deg) scale(.94)',opacity:.5},
-        {transform:'none',opacity:1}
-      ],{duration:340,easing:'ease-out'}).finished;
-    } finally { changing = false; }
+    const outgoing = cards[index];
+    const direction = number < index ? -1 : 1;
+    outgoing.style.height = outgoing.offsetHeight + 'px';
+    outgoing.classList.add('dealing-out');
+    renderCard(number, outgoing);
+    const incoming = cards[index];
+    const timing = {duration:850,easing:'cubic-bezier(.36,.03,.22,1)',fill:'both'};
+    const exit = outgoing.animate([
+      {transform:'none'},
+      {transform:'translate(2%,68%) rotate(' + direction*8 + 'deg) scale(.97)',offset:.64},
+      {transform:'translate(4%,120%) rotate(' + direction*12 + 'deg) scale(.93)'}
+    ],timing);
+    const enter = incoming.animate([
+      {transform:'translateY(-2%) rotate(' + direction*-8 + 'deg) scale(.94)'},
+      {transform:'none'}
+    ],timing);
+    try { await Promise.all([exit.finished,enter.finished]); }
+    finally {
+      outgoing.hidden = true;
+      outgoing.classList.remove('dealing-out');
+      outgoing.style.height = '';
+      exit.cancel();
+      enter.cancel();
+      changing = false;
+    }
   }
   back.onclick = () => showCard(index - 1);
   next.onclick = () => showCard(index + 1);
-  face.addEventListener('click', event => {
+  deck.addEventListener('click', event => {
     if (event.target.closest('button,a,input,label,textarea,form,details,.planet-carousel,.map-frame')) return;
     if (!window.getSelection()?.toString()) showCard(index + 1);
   });
@@ -232,7 +251,7 @@ opener.addEventListener('click', async () => {
   renderCard(0);
   if (!reducedMotion.matches) {
     changing = true;
-    face.animate([{transform:'perspective(1200px) rotateY(90deg) scale(.90)'},{transform:'none'}],
+    cards[0].animate([{transform:'perspective(1200px) rotateY(90deg) scale(.90)'},{transform:'none'}],
       {duration:340,easing:'ease-out'}).finished.finally(() => { changing = false; });
   }
 }, {once:true});
