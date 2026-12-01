@@ -210,8 +210,11 @@ nav{border-block:0}
 .reply-entry{align-items:center;padding:4px 5px 4px 16px}
 .reply-entry input[name=name]{flex:1;min-width:0;margin:0;padding:8px 0;border:0;background:transparent;color:#fff0d9;font:inherit}
 .reply-entry input::placeholder{color:#d8cab4}
-.reply-entry:focus-within{outline:2px solid #dfbc80;outline-offset:2px}
-.reply-entry #send{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#edcc93;color:#102332;font:24px/1 Georgia;cursor:pointer}
+.reply-entry:focus-within{outline:2px solid #ecc8f4;outline-offset:2px}
+.reply-entry input:focus-visible{outline:none}
+.reply-entry #send:focus-visible{outline:2px solid #fff0ff;outline-offset:1px}
+.reply-entry #send:hover:enabled{background:#f1d7fa}
+.reply-entry #send{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#dfb7ec;color:#27162f;font:24px/1 Georgia;cursor:pointer}
 .reply-entry #send:disabled{opacity:.55}
 #change-reply{background:none;border:0;color:#dec293;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:8px}
 #decline-reply{color:#f5dbad}
@@ -227,7 +230,7 @@ nav{border-block:0}
 @media(prefers-reduced-motion:no-preference){.orbit .current .planet::before,.orbit .departing .planet::before{animation:planet-glow 10s linear infinite}}
 nav a:focus-visible{outline:0;background:#344552;text-decoration:underline;text-underline-offset:4px}
 
-.reply-choice{
+.reply-choice,.reply-entry{
   border-color:#daa8e8;
   background:linear-gradient(180deg,#21172e,#161322);
   box-shadow:0 0 3px #f4cbff,0 0 9px #ce86e89c,0 0 22px #a95fd757,inset 0 0 8px #c784de38
