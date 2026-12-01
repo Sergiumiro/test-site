@@ -244,6 +244,35 @@ const send = document.getElementById('send');
 const status = document.getElementById('form-status');
 
 const nameField = document.getElementById('guest-name');
+const choice = form.querySelector('.reply-choice');
+const attendance = form.elements.attendance;
+const positive = document.getElementById('positive-reply');
+const decline = document.getElementById('decline-reply');
+const change = document.getElementById('change-reply');
+let started = false;
+function selectReply(value) {
+  attendance.value = value;
+  choice.hidden = !!value;
+  positive.hidden = value !== 'yes';
+  decline.hidden = value !== 'no';
+  change.hidden = !value;
+  nameField.disabled = positive.hidden;
+  status.hidden = positive.hidden;
+  document.getElementById('reply-message').hidden = true;
+  document.getElementById('share-reply').hidden = true;
+  if (value === 'yes') {
+    nameField.focus({preventScroll:true});
+    if (!started) { started = true; initRsvp(); }
+  } else if (value === 'no') {
+    decline.focus({preventScroll:true});
+    animateReply(false);
+  } else {
+    status.textContent = '';
+    choice.querySelector('button').focus({preventScroll:true});
+  }
+}
+choice.querySelectorAll('button').forEach(button => button.addEventListener('click', () => selectReply(button.value)));
+change.addEventListener('click', () => selectReply(''));
 function validateFullName() {
   const valid = nameField.value.trim().split(/\s+/).filter(part => /\p{L}/u.test(part)).length >= 2;
   nameField.setCustomValidity(!nameField.value || valid ? '' : 'Введите имя и фамилию через пробел.');
@@ -271,6 +300,7 @@ let token = '';
 let pending = false;
 let sent = false;
 function updateSend() {
+  change.disabled = pending || sent;
   send.disabled = (replyMode === 'webhook' && !token) || pending || sent;
 }
 function clearToken() {
@@ -280,7 +310,7 @@ function clearToken() {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if ((replyMode === 'webhook' && !token) || pending || sent) return;
+  if (attendance.value !== 'yes' || (replyMode === 'webhook' && !token) || pending || sent) return;
   validateFullName();
   if (!form.reportValidity()) return;
   const data = new FormData(form);
@@ -365,12 +395,12 @@ async function initRsvp() {
   } catch {
     replyMode = 'share';
     fields.disabled = false;
-    send.textContent = 'Подготовить ответ';
+    send.setAttribute('aria-label','Подготовить ответ');
+    send.title = 'Подготовить ответ';
     status.textContent = 'Подготовьте сообщение и отправьте его молодожёнам в вашем чате.';
     updateSend();
   }
 }
-initRsvp();
 
 const track = document.getElementById('planet-track');
 const controls = document.querySelector('.planet-controls');
