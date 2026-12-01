@@ -165,7 +165,13 @@ details.forEach(section => { section.inert = true; });
 document.body.classList.add('invitation-closed');
 opener.focus({preventScroll:true});
 
-opener.addEventListener('click', () => {
+opener.addEventListener('click', async () => {
+  opener.disabled = true;
+  if (!document.hidden) void setMusic(true);
+  if (!reducedMotion.matches) {
+    await sheet.animate([{transform:'rotateY(-180deg)'},{transform:'scale(.90) rotateY(-90deg)'}],
+      {duration:280,easing:'ease-in',fill:'forwards'}).finished.catch(() => {});
+  }
   const top = document.getElementById('top');
   const deck = document.createElement('div');
   deck.className = 'invitation-deck';
@@ -178,7 +184,7 @@ opener.addEventListener('click', () => {
   const [back, next] = paging.querySelectorAll('button');
   const pages = [reverse.querySelector('.reverse-lettering'), ...document.querySelectorAll('#main > .section:not([hidden])')];
   let index = 0;
-  function showCard(number) {
+  function renderCard(number) {
     index = (number + pages.length) % pages.length;
     pages.forEach((page,i) => { page.hidden = i !== index; });
     paging.querySelector('span').textContent = 'Карта ' + (index + 1) + ' из ' + pages.length;
@@ -195,6 +201,24 @@ opener.addEventListener('click', () => {
   document.body.classList.remove('invitation-closed');
   top.setAttribute('aria-label','Карты свадебного приглашения');
   top.removeAttribute('aria-labelledby');
+  let changing = false;
+  async function showCard(number) {
+    if (changing || number === index) return;
+    if (reducedMotion.matches) { renderCard(number); return; }
+    changing = true;
+    const sign = number < index ? -1 : 1;
+    try {
+      await face.animate([
+        {transform:'none',opacity:1},
+        {transform:'translate(' + sign*6 + '%,12%) rotate(' + sign*6 + 'deg) scale(.93)',opacity:0}
+      ],{duration:260,easing:'ease-in'}).finished;
+      renderCard(number);
+      await face.animate([
+        {transform:'translateY(-3%) rotate(' + sign*-5 + 'deg) scale(.94)',opacity:.5},
+        {transform:'none',opacity:1}
+      ],{duration:340,easing:'ease-out'}).finished;
+    } finally { changing = false; }
+  }
   back.onclick = () => showCard(index - 1);
   next.onclick = () => showCard(index + 1);
   face.addEventListener('click', event => {
@@ -205,8 +229,12 @@ opener.addEventListener('click', () => {
     const target = pages.findIndex(page => '#'+page.id === link.hash);
     if (target >= 0) { event.preventDefault(); showCard(target); }
   }));
-  showCard(0);
-  if (!document.hidden) void setMusic(true);
+  renderCard(0);
+  if (!reducedMotion.matches) {
+    changing = true;
+    face.animate([{transform:'perspective(1200px) rotateY(90deg) scale(.90)'},{transform:'none'}],
+      {duration:340,easing:'ease-out'}).finished.finally(() => { changing = false; });
+  }
 }, {once:true});
 const moving = [...document.querySelectorAll('[data-shift]')].map(image => ({
   image, section: image.closest('section'), distance: Number(image.dataset.shift),
