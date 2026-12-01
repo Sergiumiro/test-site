@@ -262,3 +262,11 @@ nav a:hover,nav a:focus-visible,.palette-arrow:hover{background:#352235;color:#f
 .reply-dust span{color:#ffa8ae}.reply-dust.falling span{color:#8ed8de}
 
 .closing{background:linear-gradient(90deg,#071321 15%,#071321eb 50%,#07132155),var(--silk) right -60px center/200px auto no-repeat,#071321}
+
+.wedding-deck{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:inherit;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,#314355,#101e30 52%,#061725 85%)}
+.deck-arcana{grid-area:1/1;position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;width:min(62%,34svh);aspect-ratio:2/3;padding:6% 3%;box-sizing:border-box;border:1px solid #d5b77c;border-radius:16px;background:linear-gradient(180deg,#07152466,#101d4080 55%,#0b172aee),var(--art) center/cover;color:#f5dcaa;box-shadow:0 12px 28px #0007,inset 0 0 0 4px #0e2230,inset 0 0 0 5px #b49b656d}
+.deck-arcana:nth-child(2){transform:translateY(-2%) rotate(-9deg) scale(.955);background-position:72% 45%}
+.deck-arcana:nth-child(3){transform:translateY(-4%) rotate(-18deg) scale(.91);background-position:25% 80%}
+.deck-arcana small{font:15px Georgia;letter-spacing:3px}
+.deck-arcana b{font:normal clamp(48px,12svh,95px)/1 Georgia;color:#ffe2a6;text-shadow:0 0 18px #f4ca6370}
+.deck-arcana strong{font:normal clamp(18px,5vw,28px)/1.2 var(--display);letter-spacing:.07em}

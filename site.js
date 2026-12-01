@@ -158,6 +158,37 @@ const opener = document.getElementById('open-invitation');
 const reverse = document.getElementById('card-reverse');
 const details = document.querySelectorAll('#top ~ *, footer');
 
+function createWeddingDeck() {
+  const deck = document.createElement('div');
+  deck.className = 'wedding-deck';
+  deck.setAttribute('aria-hidden','true');
+  const cards = [['I','☾','Луна'],['II','✧','Звезда'],['III','☀','Солнце']];
+  cards.forEach(([number, symbol, title], index) => {
+    const card = document.createElement('div');
+    card.className = 'deck-arcana';
+    card.style.zIndex = cards.length - index;
+    card.innerHTML = '<small>' + number + '</small><b>' + symbol + '</b><strong>' + title + '</strong>';
+    deck.append(card);
+  });
+  reverse.append(deck);
+  return deck;
+}
+
+async function dealWeddingDeck(deck) {
+  const cards = [...deck.children];
+  const pose = depth => 'translateY(' + (-depth * 2) + '%) rotate(' + (-depth * 9) + 'deg) scale(' + (1 - depth * .045) + ')';
+  const move = (el, frames, duration, delay = 0) => el.animate(frames, {
+    duration, delay, easing:'cubic-bezier(.36,.03,.22,1)', fill:'both'
+  }).finished;
+  for (let i = 0; i < cards.length - 1; i++) {
+    await Promise.all(cards.slice(i).map((card, depth) => depth === 0
+      ? move(card,[{transform:pose(0),opacity:1},{transform:'translate(2%,76%) rotate(9deg) scale(.93)',opacity:.78,offset:.7},{transform:'translate(4%,146%) rotate(12deg) scale(.86)',opacity:0}],850,650)
+      : move(card,[{transform:pose(depth)},{transform:pose(depth-1)}],850,650)));
+  }
+  await Promise.all([move(cards[2],[{transform:pose(0)},{transform:'scale(1.35)'}],650,650),
+    move(deck,[{opacity:1},{opacity:0}],650,650)]);
+}
+
 function showDetails() {
   sheet.classList.remove('turning');
   details.forEach(section => { section.inert = false; });
@@ -180,6 +211,7 @@ function showDetails() {
 
 opener.addEventListener('click', () => {
   opener.disabled = true;
+  const deck = reducedMotion.matches ? null : createWeddingDeck();
   const frames = [
     {transform:'rotateY(-180deg)',offset:0},
     {transform:'rotateY(-172deg) scale(.91)',offset:.18},
@@ -191,7 +223,12 @@ opener.addEventListener('click', () => {
     duration:reducedMotion.matches ? 140 : 1320, easing:'ease-in-out'
   });
   sheet.classList.remove('face-down');
-  flip.finished.then(showDetails, showDetails);
+  flip.finished.then(async () => {
+    if (deck) await dealWeddingDeck(deck);
+  }).catch(() => {}).finally(() => {
+    deck?.remove();
+    showDetails();
+  });
   requestAnimationFrame(() => { if (!document.hidden) void setMusic(true); });
 }, {once: true});
 const moving = [...document.querySelectorAll('[data-shift]')].map(image => ({
