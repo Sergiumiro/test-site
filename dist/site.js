@@ -164,15 +164,12 @@ function showDetails() {
   document.body.classList.remove('invitation-closed');
   reverse.inert = false;
   opener.hidden = true;
-  const destination = document.getElementById(location.hash.slice(1));
-  if (destination && destination.closest('main') && destination.id !== 'top') {
-    destination.scrollIntoView({behavior:'instant'});
-  } else {
-    document.getElementById('names').focus({preventScroll:true});
-  }
+  document.getElementById('names').focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'instant'});
 }
 
 {
+
   opener.hidden = false;
   sheet.classList.add('face-down');
   reverse.inert = true;
@@ -257,12 +254,13 @@ function animateReply(attending) {
   const dust = form.querySelector('.reply-dust');
   dust.replaceChildren();
   dust.classList.toggle('falling', !attending);
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 30; i++) {
     const star = document.createElement('span');
     star.textContent = i % 3 ? '·' : '✦';
-    star.style.setProperty('--dx', (Math.random() - .5) * 170 + 'px');
-    star.style.setProperty('--dy', (attending ? -1 : 1) * (18 + Math.random() * 48) + 'px');
+    star.style.setProperty('--dx', (Math.random() - .5) * 260 + 'px');
+    star.style.setProperty('--dy', (attending ? -1 : 1) * (36 + Math.random() * 84) + 'px');
     star.style.animationDelay = i * 18 + 'ms';
+    star.style.fontSize = (i % 3 ? 20 + Math.random() * 10 : 14 + Math.random() * 8) + 'px';
     star.addEventListener('animationend', () => star.remove(), {once:true});
     dust.append(star);
   }
@@ -295,9 +293,11 @@ form.addEventListener('submit', async event => {
     output.hidden = false;
     output.value = message;
     status.textContent = 'Перешлите этот текст Сергею или Юлии в вашем чате.';
-    if (navigator.share) {
-      try { await navigator.share({text: message}); } catch {}
-    } else { output.focus(); output.select(); }
+    const shareButton = document.getElementById('share-reply');
+    shareButton.hidden = !navigator.share;
+    shareButton.onclick = async () => {
+      try { await navigator.share({text: output.value}); } catch {}
+    };
     return;
   }
   pending = true;
