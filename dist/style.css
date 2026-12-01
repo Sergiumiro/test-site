@@ -167,7 +167,7 @@ h2,.farewell{font-size:clamp(25px,6.8vw,33px);line-height:1.22}
 .map-ornament.top{top:-3px}.map-ornament.bottom{bottom:-3px}
 .map-ornament i{font-style:normal;letter-spacing:3px;padding:0 6px;background:#101e2b;border-radius:9px}
 nav a{position:relative;border:0;border-radius:4px;background:#172932}
-nav a::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNTQiIHZpZXdCb3g9IjAgMCAxMDAgNTQiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Q0YWU3MCIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iLjEgNiI+PHBhdGggZD0iTTUgNkgzOU02MSA2SDk1TTUgNDhIMzlNNjEgNDhIOTVNNSA5VjQ1TTk1IDlWNDUiLz48L2c+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNSA2KSIgZD0iTTAtNCAuNy0uOCA0IDAgLjcuNyAwIDQtLjcuNy00IDAtLjctLjhaIiBmaWxsPSIjZmZkZmExIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTUgNikiIGQ9Ik0wLTQgLjctLjggNCAwIC43LjcgMCA0LS43LjctNCAwLS43LS44WiIgZmlsbD0iI2ZmZGZhMSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUgNDgpIiBkPSJNMC00IC43LS44IDQgMCAuNy43IDAgNC0uNy43LTQgMC0uNy0uOFoiIGZpbGw9IiNmZmRmYTEiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSA0OCkiIGQ9Ik0wLTQgLjctLjggNCAwIC43LjcgMCA0LS43LjctNCAwLS43LS44WiIgZmlsbD0iI2ZmZGZhMSIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUgMjcpIiBkPSJNMC00IC43LS44IDQgMCAuNy43IDAgNC0uNy43LTQgMC0uNy0uOFoiIGZpbGw9IiNmZmRmYTEiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5NSAyNykiIGQ9Ik0wLTQgLjctLjggNCAwIC43LjcgMCA0LS43LjctNCAwLS43LS44WiIgZmlsbD0iI2ZmZGZhMSIvPjxnIHN0cm9rZT0iI2ZmZGE5MiIgZmlsbD0ibm9uZSI+PGNpcmNsZSBjeD0iNTAiIGN5PSI2IiByPSIyLjYiLz48cGF0aCBkPSJNNTAgMXYxLjVtMCA3djEuNU00NSA2aDEuNW03IDBINTVNNDYuNSAyLjVsMSAxbTUgNSAxIDFtMC03LTEgMW0tNSA1LTEgMSIvPjwvZz48ZyBmaWxsPSIjZTdjNDhhIj48Y2lyY2xlIGN4PSI0MSIgY3k9IjYiIHI9IjEiLz48Y2lyY2xlIGN4PSI1OSIgY3k9IjYiIHI9IjEiLz48cGF0aCBkPSJNNDYgNDVhNC4yIDQuMiAwIDAgMCA4IDAgNC4xIDQuMSAwIDEgMS04IDBaIi8+PGNpcmNsZSBjeD0iNDIiIGN5PSI0OCIgcj0iLjkiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjQ4IiByPSIuOSIvPjwvZz48L3N2Zz4=") center/100% 100% no-repeat}
+
 
 nav a{min-height:54px}
 
@@ -216,3 +216,13 @@ nav{border-block:0}
 #change-reply{background:none;border:0;color:#dec293;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;margin-top:8px}
 #decline-reply{color:#f5dbad}
 .reply-choice[hidden],#positive-reply[hidden],#decline-reply[hidden],#change-reply[hidden],#form-status[hidden]{display:none}
+
+.planet::before{
+  content:"";position:absolute;inset:-22%;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from -50deg,#4ae5e2,#3b86ff 23%,#6054e6 48%,#ac80fa 64%,#385fe1 82%,#4ae5e2);
+  mask-image:radial-gradient(circle closest-side,transparent 65%,#000b 69%,#000c 73%,#0006 80%,transparent 99%);
+  opacity:.86
+}
+@keyframes planet-glow{0%{transform:rotate(0);opacity:.78}50%{opacity:1}100%{transform:rotate(360deg);opacity:.78}}
+@media(prefers-reduced-motion:no-preference){.orbit .current .planet::before,.orbit .departing .planet::before{animation:planet-glow 10s linear infinite}}
+nav a:focus-visible{outline:0;background:#344552;text-decoration:underline;text-underline-offset:4px}
