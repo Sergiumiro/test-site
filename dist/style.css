@@ -187,3 +187,10 @@ nav a::before,nav a::after{width:clamp(39px,10vw,46px);height:26px}
 .orbit .arriving :is(h3,p){animation:palette-caption .8s .65s both}
 }
 .orbit .departing :is(h3,p){visibility:hidden}
+
+.planet-carousel{position:relative;display:flow-root}
+.palette-arrow{position:absolute;z-index:1;top:calc(50px + clamp(48px,14vw,63px));width:44px;height:44px;transform:translateY(-50%);padding:0;border:0;border-radius:50%;background:transparent;color:#f5ce86;font:28px/1 Georgia,serif;cursor:pointer}
+.palette-arrow[data-step="-1"]{left:8px}.palette-arrow[data-step="1"]{right:8px}
+.palette-arrow:hover,.palette-arrow:focus-visible{background:#ffffff12;color:#ffe8b5}
+@keyframes planet-hue{from{background-color:var(--last-shade)}to{background-color:var(--planet)}}
+@media(prefers-reduced-motion:no-preference){.orbit .arriving .planet{animation:planet-arrives 1.8s ease-in-out both,planet-hue 2.2s ease-in-out both}}
