@@ -158,79 +158,56 @@ const opener = document.getElementById('open-invitation');
 const reverse = document.getElementById('card-reverse');
 const details = document.querySelectorAll('#top ~ *, footer');
 
-function createWeddingDeck() {
-  const deck = document.createElement('div');
-  deck.className = 'wedding-deck';
-  deck.setAttribute('aria-hidden','true');
-  const cards = [['I','☾','Луна'],['II','✧','Звезда'],['III','☀','Солнце']];
-  cards.forEach(([number, symbol, title], index) => {
-    const card = document.createElement('div');
-    card.className = 'deck-arcana';
-    card.style.zIndex = cards.length - index;
-    card.innerHTML = '<small>' + number + '</small><b>' + symbol + '</b><strong>' + title + '</strong>';
-    deck.append(card);
-  });
-  reverse.append(deck);
-  return deck;
-}
-
-async function dealWeddingDeck(deck) {
-  const cards = [...deck.children];
-  const pose = depth => 'translateY(' + (-depth * 2) + '%) rotate(' + (-depth * 9) + 'deg) scale(' + (1 - depth * .045) + ')';
-  const move = (el, frames, duration, delay = 0) => el.animate(frames, {
-    duration, delay, easing:'cubic-bezier(.36,.03,.22,1)', fill:'both'
-  }).finished;
-  for (let i = 0; i < cards.length - 1; i++) {
-    await Promise.all(cards.slice(i).map((card, depth) => depth === 0
-      ? move(card,[{transform:pose(0),opacity:1},{transform:'translate(2%,76%) rotate(9deg) scale(.93)',opacity:.78,offset:.7},{transform:'translate(4%,146%) rotate(12deg) scale(.86)',opacity:0}],850,650)
-      : move(card,[{transform:pose(depth)},{transform:pose(depth-1)}],850,650)));
-  }
-  await Promise.all([move(cards[2],[{transform:pose(0)},{transform:'scale(1.35)'}],650,650),
-    move(deck,[{opacity:1},{opacity:0}],650,650)]);
-}
-
-function showDetails() {
-  sheet.classList.remove('turning');
-  details.forEach(section => { section.inert = false; });
-  document.body.classList.remove('invitation-closed');
-  reverse.inert = false;
-  opener.hidden = true;
-  document.getElementById('names').focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:'instant'});
-}
-
-{
-
-  opener.hidden = false;
-  sheet.classList.add('face-down');
-  reverse.inert = true;
-  details.forEach(section => { section.inert = true; });
-  document.body.classList.add('invitation-closed');
-  opener.focus({preventScroll: true});
-}
+opener.hidden = false;
+sheet.classList.add('face-down');
+reverse.inert = true;
+details.forEach(section => { section.inert = true; });
+document.body.classList.add('invitation-closed');
+opener.focus({preventScroll:true});
 
 opener.addEventListener('click', () => {
-  opener.disabled = true;
-  const deck = reducedMotion.matches ? null : createWeddingDeck();
-  const frames = [
-    {transform:'rotateY(-180deg)',offset:0},
-    {transform:'rotateY(-172deg) scale(.91)',offset:.18},
-    {transform:'rotateY(-90deg) scale(.84)',offset:.5},
-    {transform:'rotateY(-10deg) scale(.91)',offset:.82},
-    {transform:'rotateY(0)',offset:1}
-  ];
-  const flip = sheet.animate(reducedMotion.matches ? [{opacity:.65},{opacity:1}] : frames, {
-    duration:reducedMotion.matches ? 140 : 1320, easing:'ease-in-out'
+  const top = document.getElementById('top');
+  const deck = document.createElement('div');
+  deck.className = 'invitation-deck';
+  const face = document.createElement('div');
+  face.className = 'information-card';
+  const content = document.createElement('div');
+  const paging = document.createElement('div');
+  paging.className = 'card-paging';
+  paging.innerHTML = '<button type="button" aria-label="Предыдущая карта">‹</button><span aria-live="polite"></span><button type="button" aria-label="Следующая карта">›</button>';
+  const [back, next] = paging.querySelectorAll('button');
+  const pages = [reverse.querySelector('.reverse-lettering'), ...document.querySelectorAll('#main > .section:not([hidden])')];
+  let index = 0;
+  function showCard(number) {
+    index = (number + pages.length) % pages.length;
+    pages.forEach((page,i) => { page.hidden = i !== index; });
+    paging.querySelector('span').textContent = 'Карта ' + (index + 1) + ' из ' + pages.length;
+    const heading = pages[index].querySelector('h1,h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+  details.forEach(section => { section.inert = false; });
+  pages.forEach(page => content.append(page));
+  face.append(content,paging);
+  deck.append(face);
+  top.replaceChildren(deck);
+  document.body.classList.remove('invitation-closed');
+  top.setAttribute('aria-label','Карты свадебного приглашения');
+  top.removeAttribute('aria-labelledby');
+  back.onclick = () => showCard(index - 1);
+  next.onclick = () => showCard(index + 1);
+  face.addEventListener('click', event => {
+    if (event.target.closest('button,a,input,label,textarea,form,details,.planet-carousel,.map-frame')) return;
+    if (!window.getSelection()?.toString()) showCard(index + 1);
   });
-  sheet.classList.remove('face-down');
-  flip.finished.then(async () => {
-    if (deck) await dealWeddingDeck(deck);
-  }).catch(() => {}).finally(() => {
-    deck?.remove();
-    showDetails();
-  });
-  requestAnimationFrame(() => { if (!document.hidden) void setMusic(true); });
-}, {once: true});
+  document.querySelectorAll('nav a,.scroll-details').forEach(link => link.addEventListener('click',event => {
+    const target = pages.findIndex(page => '#'+page.id === link.hash);
+    if (target >= 0) { event.preventDefault(); showCard(target); }
+  }));
+  showCard(0);
+  if (!document.hidden) void setMusic(true);
+}, {once:true});
 const moving = [...document.querySelectorAll('[data-shift]')].map(image => ({
   image, section: image.closest('section'), distance: Number(image.dataset.shift),
 }));
