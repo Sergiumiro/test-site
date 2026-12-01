@@ -185,8 +185,12 @@ nav a{min-height:54px}
 }
 .orbit .departing :is(h3,p){visibility:hidden}
 
-.planet-carousel{position:relative;display:flow-root}
-.palette-arrow{position:absolute;z-index:1;top:calc(50px + clamp(48px,14vw,63px));width:44px;height:44px;transform:translateY(-50%);padding:0;border:0;border-radius:50%;background:transparent;color:#f5ce86;font:28px/1 Georgia,serif;cursor:pointer}
+.planet-carousel{display:flow-root}
+.planet-stage{position:relative;display:flow-root;margin:20px 0 8px}
+.planet-stage .planet-track{margin:0}
+.palette-arrow span{display:inline-block;width:12px;height:12px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.palette-arrow[data-step="-1"] span{transform:rotate(-135deg)}
+.palette-arrow{position:absolute;z-index:1;top:50%;width:44px;height:44px;transform:translateY(-50%);padding:0;border:0;border-radius:50%;background:transparent;color:#f5ce86;font:28px/1 Georgia,serif;cursor:pointer}
 .palette-arrow[data-step="-1"]{left:8px}.palette-arrow[data-step="1"]{right:8px}
 .palette-arrow:hover,.palette-arrow:focus-visible{background:#ffffff12;color:#ffe8b5}
 @keyframes planet-hue{from{background-color:var(--last-shade)}to{background-color:var(--planet)}}
