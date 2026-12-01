@@ -165,13 +165,9 @@ details.forEach(section => { section.inert = true; });
 document.body.classList.add('invitation-closed');
 opener.focus({preventScroll:true});
 
-opener.addEventListener('click', async () => {
+opener.addEventListener('click', () => {
   opener.disabled = true;
   if (!document.hidden) void setMusic(true);
-  if (!reducedMotion.matches) {
-    await sheet.animate([{transform:'rotateY(-180deg)'},{transform:'scale(.90) rotateY(-90deg)'}],
-      {duration:280,easing:'ease-in',fill:'forwards'}).finished.catch(() => {});
-  }
   const top = document.getElementById('top');
   const deck = document.createElement('div');
   deck.className = 'invitation-deck';
@@ -193,6 +189,10 @@ opener.addEventListener('click', async () => {
     cards.forEach((card,i) => {
       card.hidden = i !== index && card !== outgoing;
       card.inert = i !== index;
+    });
+    document.querySelectorAll('.footer-nav a').forEach(link => {
+      if (link.hash.slice(1) === pages[index].id) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
     });
     cards[index].append(paging);
     paging.querySelector('span').textContent = 'Карта ' + (index + 1) + ' из ' + pages.length;
@@ -246,14 +246,13 @@ opener.addEventListener('click', async () => {
   });
   document.querySelectorAll('nav a,.scroll-details').forEach(link => link.addEventListener('click',event => {
     const target = pages.findIndex(page => '#'+page.id === link.hash);
-    if (target >= 0) { event.preventDefault(); showCard(target); }
+    if (target >= 0) {
+      event.preventDefault();
+      if (target === index) renderCard(target);
+      else showCard(target);
+    }
   }));
   renderCard(0);
-  if (!reducedMotion.matches) {
-    changing = true;
-    cards[0].animate([{transform:'perspective(1200px) rotateY(90deg) scale(.90)'},{transform:'none'}],
-      {duration:340,easing:'ease-out'}).finished.finally(() => { changing = false; });
-  }
 }, {once:true});
 const moving = [...document.querySelectorAll('[data-shift]')].map(image => ({
   image, section: image.closest('section'), distance: Number(image.dataset.shift),
