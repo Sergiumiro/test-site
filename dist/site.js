@@ -243,14 +243,14 @@ opener.className = 'deck-cover';
 opener.hidden = false;
 document.body.classList.add('invitation-closed');
 arrange(0);
-opener.addEventListener('click',() => {
+function unlockInvitation() {
   if (!opened) {
     opened = true;
     document.body.classList.remove('invitation-closed');
     if (!document.hidden) void setMusic(true);
   }
-  showCard(1);
-});
+}
+opener.addEventListener('click',() => { unlockInvitation(); showCard(1); });
 const [back,next] = paging.querySelectorAll('button');
 back.onclick = () => showCard(index-1);
 next.onclick = () => showCard(index+1);
@@ -260,7 +260,7 @@ deck.addEventListener('click',event => {
 });
 document.querySelectorAll('.footer-nav a,.scroll-details').forEach(link => link.addEventListener('click',event => {
   const target = pages.findIndex(page => '#'+page.id === link.hash);
-  if (target >= 0) { event.preventDefault(); showCard(target); }
+  if (target >= 0) { event.preventDefault(); unlockInvitation(); showCard(target); }
 }));
 const moving = [...document.querySelectorAll('[data-shift]')].map(image => ({
   image, section: image.closest('section'), distance: Number(image.dataset.shift),
