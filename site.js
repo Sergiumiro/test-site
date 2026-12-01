@@ -377,20 +377,55 @@ const controls = document.querySelector('.planet-controls');
 const [prevPlanet, nextPlanet] = controls.querySelectorAll('button');
 const planets = [...track.children];
 let planetIndex = 0;
-function updatePlanets() {
-  const left = track.getBoundingClientRect().left;
-  planetIndex = planets.reduce((nearest, card, i) =>
-    Math.abs(card.getBoundingClientRect().left - left) < Math.abs(planets[nearest].getBoundingClientRect().left - left) ? i : nearest, 0);
-  document.getElementById('planet-count').textContent = (planetIndex + 1) + ' из ' + planets.length;
-  prevPlanet.disabled = planetIndex === 0;
-  nextPlanet.disabled = planetIndex === planets.length - 1;
+let orbitTimer;
+let paletteVisible = false;
+let touchStart;
+track.classList.add('orbit');
+const count = document.getElementById('planet-count');
+count.setAttribute('aria-live','off');
+function scheduleOrbit(){
+  clearTimeout(orbitTimer);
+  if (paletteVisible && !document.hidden && !reducedMotion.matches && !track.parentElement.contains(document.activeElement))
+    orbitTimer = setTimeout(() => movePlanet(1), 5800);
 }
-function movePlanet(step) {
-  const card = planets[planetIndex + step];
-  if (card) track.scrollBy({left:card.getBoundingClientRect().left - track.getBoundingClientRect().left,behavior:reducedMotion.matches?'instant':'smooth'});
+function movePlanet(direction){
+  const previous = planets[planetIndex];
+  planetIndex = (planetIndex + direction + planets.length) % planets.length;
+  track.style.setProperty('--direction',direction);
+  planets.forEach((card,i) => {
+    card.classList.toggle('departing',card === previous);
+    card.classList.toggle('current',i === planetIndex);
+    card.classList.toggle('arriving',i === planetIndex);
+    card.setAttribute('aria-hidden',String(i !== planetIndex));
+  });
+  count.textContent = (planetIndex + 1) + ' из ' + planets.length;
+  scheduleOrbit();
 }
-prevPlanet.addEventListener('click', () => movePlanet(-1));
-nextPlanet.addEventListener('click', () => movePlanet(1));
-track.addEventListener('scroll', updatePlanets,{passive:true});
+planets.forEach((card,i) => {
+  card.classList.toggle('current',i === 0);
+  card.setAttribute('aria-hidden',String(i !== 0));
+});
+prevPlanet.onclick = () => movePlanet(-1);
+nextPlanet.onclick = () => movePlanet(1);
+track.onkeydown = event => {
+  if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  movePlanet(event.key === 'ArrowLeft' ? -1 : 1);
+};
+track.addEventListener('touchstart',event => { touchStart = event.changedTouches[0]; },{passive:true});
+track.addEventListener('touchend',event => {
+  if (!touchStart) return;
+  const dx = event.changedTouches[0].clientX - touchStart.clientX;
+  const dy = event.changedTouches[0].clientY - touchStart.clientY;
+  if (Math.abs(dx)>35 && Math.abs(dx)>Math.abs(dy)) movePlanet(dx<0 ? 1 : -1);
+  touchStart = null;
+},{passive:true});
+track.parentElement.addEventListener('focusin',scheduleOrbit);
+track.parentElement.addEventListener('focusout',() => requestAnimationFrame(scheduleOrbit));
+document.addEventListener('visibilitychange',scheduleOrbit);
+reducedMotion.addEventListener('change',scheduleOrbit);
+new IntersectionObserver(([entry]) => {
+  paletteVisible = entry.isIntersecting;
+  scheduleOrbit();
+},{threshold:.45}).observe(track);
 controls.hidden = false;
-updatePlanets();
