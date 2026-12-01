@@ -132,3 +132,20 @@ h2,.farewell{font:normal clamp(31px,8vw,40px)/1.18 var(--display);text-wrap:bala
 .reverse-lettering h1 i{margin-inline:.38em}
 h2,.farewell{font-size:clamp(25px,6.8vw,33px);line-height:1.22}
 .arcana-reading,.scroll-details,.hero-intro,.wedding-city{font-family:ArcanaSerif,Georgia,serif}
+.touch-hint{position:relative}
+.face-down .touch-hint::after{
+  content:"";position:absolute;top:82%;left:77%;width:31px;height:68px;
+  background:url("images/tap-glove.png") center top/contain no-repeat;
+  pointer-events:none;transform-origin:50% 4%;opacity:0;
+  animation:glove-tap 12s ease-in-out infinite;
+}
+@keyframes glove-tap{
+  0%{opacity:0;transform:translate(-5px,8px) rotate(40deg)}
+  5%{opacity:.6;transform:translate(-3px,5px) rotate(40deg)}
+  9%{opacity:.6;transform:translate(1px,-3px) rotate(40deg) scale(.92)}
+  13%{opacity:.6;transform:translate(-2px,3px) rotate(40deg)}
+  16.6667%,100%{opacity:0;transform:translate(-5px,8px) rotate(40deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .face-down .touch-hint::after{animation:none;opacity:.6;transform:rotate(40deg)}
+}
