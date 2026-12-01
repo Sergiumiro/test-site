@@ -40,7 +40,7 @@ const compact = matchMedia('(max-width: 730px)');
 
 
 const soundToggle = document.getElementById('sound-toggle');
-const soundLabel = document.getElementById('sound-label');
+
 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 let audioContext;
 let volume;
@@ -94,8 +94,8 @@ function scheduleMusic() {
 
 function showMusicState() {
   soundToggle.setAttribute('aria-pressed', String(musicPlaying));
-  soundLabel.textContent = musicPlaying ? 'Выключить музыку' : 'Включить музыку';
-  soundToggle.title = soundLabel.textContent;
+  soundToggle.title = musicPlaying ? 'Выключить музыку' : 'Включить музыку';
+
 }
 
 async function setMusic(enabled) {
@@ -232,6 +232,28 @@ const form = document.getElementById('guest-form');
 const fields = document.getElementById('guest-fields');
 const send = document.getElementById('send');
 const status = document.getElementById('form-status');
+
+const nameField = document.getElementById('guest-name');
+function validateFullName() {
+  const valid = nameField.value.trim().split(/\s+/).filter(part => /\p{L}/u.test(part)).length >= 2;
+  nameField.setCustomValidity(!nameField.value || valid ? '' : 'Введите имя и фамилию через пробел.');
+}
+nameField.addEventListener('input', validateFullName);
+function animateReply(attending) {
+  if (reducedMotion.matches) return;
+  const dust = form.querySelector('.reply-dust');
+  dust.replaceChildren();
+  dust.classList.toggle('falling', !attending);
+  for (let i = 0; i < 16; i++) {
+    const star = document.createElement('span');
+    star.textContent = i % 3 ? '·' : '✦';
+    star.style.setProperty('--dx', (Math.random() - .5) * 170 + 'px');
+    star.style.setProperty('--dy', (attending ? -1 : 1) * (18 + Math.random() * 48) + 'px');
+    star.style.animationDelay = i * 18 + 'ms';
+    star.addEventListener('animationend', () => star.remove(), {once:true});
+    dust.append(star);
+  }
+}
 let replyMode = 'webhook';
 let widget;
 let token = '';
@@ -248,7 +270,10 @@ function clearToken() {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if ((replyMode === 'webhook' && !token) || pending || sent) return;
+  validateFullName();
+  if (!form.reportValidity()) return;
   const data = new FormData(form);
+  animateReply(data.get('attendance') === 'yes');
   if (replyMode === 'share') {
     const name = String(data.get('name')).trim();
     if (!name) { status.textContent = 'Укажите ваше имя.'; return; }
@@ -333,3 +358,26 @@ async function initRsvp() {
   }
 }
 initRsvp();
+
+const track = document.getElementById('planet-track');
+const controls = document.querySelector('.planet-controls');
+const [prevPlanet, nextPlanet] = controls.querySelectorAll('button');
+const planets = [...track.children];
+let planetIndex = 0;
+function updatePlanets() {
+  const left = track.getBoundingClientRect().left;
+  planetIndex = planets.reduce((nearest, card, i) =>
+    Math.abs(card.getBoundingClientRect().left - left) < Math.abs(planets[nearest].getBoundingClientRect().left - left) ? i : nearest, 0);
+  document.getElementById('planet-count').textContent = (planetIndex + 1) + ' из ' + planets.length;
+  prevPlanet.disabled = planetIndex === 0;
+  nextPlanet.disabled = planetIndex === planets.length - 1;
+}
+function movePlanet(step) {
+  const card = planets[planetIndex + step];
+  if (card) track.scrollBy({left:card.getBoundingClientRect().left - track.getBoundingClientRect().left,behavior:reducedMotion.matches?'instant':'smooth'});
+}
+prevPlanet.addEventListener('click', () => movePlanet(-1));
+nextPlanet.addEventListener('click', () => movePlanet(1));
+track.addEventListener('scroll', updatePlanets,{passive:true});
+controls.hidden = false;
+updatePlanets();

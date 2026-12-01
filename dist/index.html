@@ -15,7 +15,7 @@
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
-<button class="sound-toggle" id="sound-toggle" type="button" aria-label="Музыка" aria-pressed="false" hidden><span aria-hidden="true">♪</span><span id="sound-label">Включить музыку</span></button>
+<button class="sound-toggle" id="sound-toggle" type="button" aria-label="Музыка" aria-pressed="false" hidden><span aria-hidden="true">♪</span></button>
 <main id="main">
 <section class="wedding-card" id="top" aria-labelledby="names">
   <div class="card-sheet" id="card-sheet">
@@ -53,7 +53,7 @@
     <h2 id="venue-title">Площадка и маршрут</h2>
     <p class="venue-city" data-copy="city">Екатеринбург</p>
     <p data-copy="venue">ул. Шейнкмана, 110А / ул. Московская, 131</p>
-    <iframe class="venue-map" title="Яндекс Карты — площадка свадьбы, улица Шейнкмана, 110А" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=60.587979%2C56.822641&amp;z=17&amp;pt=60.587979%2C56.822641%2Cpm2rdm"></iframe>
+    <div class="map-frame"><span class="map-ornament top" aria-hidden="true">✦<i>· ☾ ☉ ☽ ·</i>✦</span><iframe class="venue-map" title="Яндекс Карты — площадка свадьбы, улица Шейнкмана, 110А" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=60.587979%2C56.822641&amp;z=17&amp;pt=60.587979%2C56.822641%2Cpm2rdm"></iframe><span class="map-ornament bottom" aria-hidden="true">✦<i>· ☾ ·</i>✦</span></div>
     <a id="route-link" class="button outline" href="https://yandex.ru/maps/?rtext=~56.822641%2C60.587979" target="_blank" rel="noopener">Построить маршрут <span aria-hidden="true">↗</span></a>
   </div>
 </section>
@@ -63,12 +63,13 @@
     <h2 id="dress-title">Дресс-код</h2>
     <div class="star-rule" aria-hidden="true">☾ ✧ ☽</div>
     <p data-copy="dress">Будем рады, если вы добавите в образ один из оттенков нашей палитры.</p>
-    <ul class="swatches" aria-label="Предлагаемые оттенки">
-      <li><span style="--swatch:#041c2c"></span>Ночное небо</li>
-      <li><span style="--swatch:#37545a"></span>Морская глубина</li>
-      <li><span style="--swatch:#84918a"></span>Дымчатый шалфей</li>
-      <li><span style="--swatch:#e8bc78"></span>Старинное золото</li>
-    </ul>
+    <div class="planet-carousel">
+      <ul class="planet-track" id="planet-track" tabindex="0" aria-label="Палитра дресс-кода"><li style="--planet:#041c2c"><span class="planet" aria-hidden="true"></span><h3>Ночное небо</h3><p>Глубокий чернильный оттенок для костюма, платья или жакета.</p></li>
+<li style="--planet:#37545a"><span class="planet" aria-hidden="true"></span><h3>Морская глубина</h3><p>Приглушённый сине-зелёный для рубашки, топа или шёлкового платка.</p></li>
+<li style="--planet:#84918a"><span class="planet" aria-hidden="true"></span><h3>Дымчатый шалфей</h3><p>Мягкий серо-зелёный оттенок для лёгких тканей и светлых образов.</p></li>
+<li style="--planet:#e8bc78"><span class="planet" aria-hidden="true"></span><h3>Старинное золото</h3><p>Тёплый акцент для украшений, сумочки или вышивки.</p></li></ul>
+      <div class="planet-controls" hidden><button type="button" aria-controls="planet-track" aria-label="Предыдущий оттенок">‹</button><span id="planet-count" aria-live="polite">1 из 4</span><button type="button" aria-controls="planet-track" aria-label="Следующий оттенок">›</button></div>
+    </div>
   </div>
 </section>
 
@@ -95,8 +96,8 @@
     <form id="guest-form" aria-describedby="form-status">
       <fieldset id="guest-fields" disabled>
         <legend class="sr-only">Подтверждение присутствия</legend>
-        <label for="guest-name">Ваше имя</label>
-        <input id="guest-name" name="name" autocomplete="name" required maxlength="100" placeholder="Имя и фамилия">
+        <label for="guest-name">Имя и фамилия</label>
+        <input id="guest-name" name="name" autocomplete="name" title="Введите имя и фамилию через пробел" required maxlength="100" placeholder="Имя и фамилия">
         <fieldset class="choices"><legend>Сможете прийти?</legend>
           <label><input type="radio" name="attendance" value="yes" required> С радостью буду</label>
           <label><input type="radio" name="attendance" value="no"> К сожалению, не смогу</label>
@@ -104,6 +105,7 @@
         <div id="captcha"></div><textarea id="reply-message" aria-label="Текст ответа для молодожёнов" rows="3" readonly hidden></textarea>
         <button class="button primary" id="send" type="submit" disabled>Отправить ответ <span aria-hidden="true">↗</span></button>
       </fieldset>
+      <div class="reply-dust" aria-hidden="true"></div>
       <p id="form-status" role="status" aria-live="polite">Приём ответов пока закрыт.</p>
     </form>
     <details class="evening-plan">
