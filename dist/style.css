@@ -237,3 +237,28 @@ nav a:focus-visible{outline:0;background:#344552;text-decoration:underline;text-
 }
 .reply-choice button+button{border-left-color:#ac83b3}
 .reply-choice button:hover,.reply-choice button:focus-visible{background:#372441}
+
+/* Midnight, coral silk and cyan light */
+:root{--night:#020d1b;--paper:#071321;--mid:#172032;--ink:#f3e5e9;--gold:#ffb6b3;--line:#684653;--silk:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNDAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNpbGsiIHgxPSIwIiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSIgZ3JhZGllbnRVbml0cz0ib2JqZWN0Qm91bmRpbmdCb3giPjxzdG9wIHN0b3AtY29sb3I9IiMzNWNlZTAiLz48c3RvcCBvZmZzZXQ9Ii4yMyIgc3RvcC1jb2xvcj0iI2UxNjRhNyIvPjxzdG9wIG9mZnNldD0iLjQ3IiBzdG9wLWNvbG9yPSIjZmY3NTVmIi8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iIzg0MmQ2MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI4YzJkNyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKC0xMiAxODAgMjAwKSIgZD0iTTM3IDIxM0MxOCAxMTYgOTcgMzggMTgzIDQwQzI3MCA0MiAzMjMgMTI1IDMyMCAyMTJDMzE3IDMwNyAyNDQgMzYzIDE2NiAzNTJDOTAgMzQyIDUzIDI4MyAzNyAyMTNaTTQ2IDIwNkM1NyAyODAgMTAxIDMyNSAxNzMgMzM0QzI0OSAzNDUgMzA3IDI5NCAzMTEgMjEwQzMxNCAxMzMgMjU0IDcwIDE4MCA2NkMxMDQgNjEgMzkgMTI2IDQ2IDIwNloiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0idXJsKCNzaWxrKSIgZmlsbC1vcGFjaXR5PSIwLjU1IiBzdHJva2U9InVybCgjc2lsaykiIHN0cm9rZS13aWR0aD0iLjgiLz48cGF0aCB0cmFuc2Zvcm09InJvdGF0ZSg5IDE4MCAyMDApIiBkPSJNMzcgMjEzQzE4IDExNiA5NyAzOCAxODMgNDBDMjcwIDQyIDMyMyAxMjUgMzIwIDIxMkMzMTcgMzA3IDI0NCAzNjMgMTY2IDM1MkM5MCAzNDIgNTMgMjgzIDM3IDIxM1pNNDYgMjA2QzU3IDI4MCAxMDEgMzI1IDE3MyAzMzRDMjQ5IDM0NSAzMDcgMjk0IDMxMSAyMTBDMzE0IDEzMyAyNTQgNzAgMTgwIDY2QzEwNCA2MSAzOSAxMjYgNDYgMjA2WiIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJ1cmwoI3NpbGspIiBmaWxsLW9wYWNpdHk9IjAuNDgiIHN0cm9rZT0idXJsKCNzaWxrKSIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIHRyYW5zZm9ybT0icm90YXRlKDMxIDE4MCAyMDApIiBkPSJNMzcgMjEzQzE4IDExNiA5NyAzOCAxODMgNDBDMjcwIDQyIDMyMyAxMjUgMzIwIDIxMkMzMTcgMzA3IDI0NCAzNjMgMTY2IDM1MkM5MCAzNDIgNTMgMjgzIDM3IDIxM1pNNDYgMjA2QzU3IDI4MCAxMDEgMzI1IDE3MyAzMzRDMjQ5IDM0NSAzMDcgMjk0IDMxMSAyMTBDMzE0IDEzMyAyNTQgNzAgMTgwIDY2QzEwNCA2MSAzOSAxMjYgNDYgMjA2WiIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSJ1cmwoI3NpbGspIiBmaWxsLW9wYWNpdHk9IjAuNCIgc3Ryb2tlPSJ1cmwoI3NpbGspIiBzdHJva2Utd2lkdGg9Ii44Ii8+PHBhdGggdHJhbnNmb3JtPSJyb3RhdGUoNTIgMTgwIDIwMCkiIGQ9Ik0zNyAyMTNDMTggMTE2IDk3IDM4IDE4MyA0MEMyNzAgNDIgMzIzIDEyNSAzMjAgMjEyQzMxNyAzMDcgMjQ0IDM2MyAxNjYgMzUyQzkwIDM0MiA1MyAyODMgMzcgMjEzWk00NiAyMDZDNTcgMjgwIDEwMSAzMjUgMTczIDMzNEMyNDkgMzQ1IDMwNyAyOTQgMzExIDIxMEMzMTQgMTMzIDI1NCA3MCAxODAgNjZDMTA0IDYxIDM5IDEyNiA0NiAyMDZaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9InVybCgjc2lsaykiIGZpbGwtb3BhY2l0eT0iMC4yNyIgc3Ryb2tlPSJ1cmwoI3NpbGspIiBzdHJva2Utd2lkdGg9Ii44Ii8+PC9zdmc+")}
+html:root{background-color:var(--night)}
+@media(min-width:441px){html:root{background-image:var(--silk),radial-gradient(ellipse at 85% 70%,#102631,transparent 55%);background-size:clamp(210px,33vw,540px) auto,cover;background-position:calc(50% - var(--invite-width)/2 - 18vw) 50%,center;background-repeat:no-repeat;background-attachment:fixed}}
+.section,.closing,nav{background:#071321}
+.section:nth-of-type(even),.closing{background:linear-gradient(145deg,#101726,#061321 65%)}
+.illustrated-front,.illustrated-reverse{background-color:var(--night);color:var(--ink);box-shadow:inset 0 0 0 1px #ce819688}
+.illustrated-front{background-image:linear-gradient(143deg,#d05a93 8%,#f29385 49%,#6393ad 76%,#58cad2),var(--art);background-blend-mode:color,normal;background-size:cover,100% 100%}
+.illustrated-reverse{background-image:linear-gradient(180deg,#06101e44,#060f1df5 34%,#060f1df2 68%,#07101d66),linear-gradient(135deg,#d05a93,#e88972,#62b9c9),var(--art);background-blend-mode:normal,color,normal}
+.illustrated-front::after{background:linear-gradient(135deg,#ff9cb13b,transparent 13%,transparent 84%,#57d0d52e)}
+.front-lettering .hero-intro,.arcana-heading,.facts dt,.eyebrow,.hero-intro,.planet-track h3,.touch-hint,.scroll-details,.palette-arrow,.map-ornament{color:var(--gold)}
+.touch-hint,.scroll-details,.planet-track.orbit,.planet{border-color:#b97b8a}
+.front-lettering .touch-hint,.hero-next,.button,.sound-toggle,nav a{background:#14202f;color:var(--ink)}
+nav a:hover,nav a:focus-visible,.palette-arrow:hover{background:#352235;color:#fff4f5}
+.planet-track.orbit{background:linear-gradient(140deg,#1d1c30,#101c2c 60%,#102630)}
+.planet-track p,.reply-choice button,#decline-reply{color:var(--ink)}
+.planet::before{background:conic-gradient(from -50deg,#54d4dd,#e597ca 23%,#ee7590 48%,#ff8c70 65%,#8d749f 84%,#54d4dd)}
+.section::before,.closing::before,.map-ornament{filter:hue-rotate(308deg) saturate(.8)}
+.reply-choice,.reply-entry{border-color:#ef9cae;background:linear-gradient(120deg,#241a2c,#111d2a);box-shadow:0 0 3px #ffd0d7,0 0 12px #dc68944f,3px 1px 18px #3fb9c533}
+.reply-entry #send{background:#f4b4ba;color:#291622}
+.reply-entry:focus-within{outline-color:#f5bac4}
+.reply-dust span{color:#ffa8ae}.reply-dust.falling span{color:#8ed8de}
+
+.closing{background:linear-gradient(90deg,#071321 15%,#071321eb 50%,#07132155),var(--silk) right -60px center/200px auto no-repeat,#071321}
