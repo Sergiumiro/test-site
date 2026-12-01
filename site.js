@@ -389,6 +389,7 @@ function scheduleOrbit(){
 }
 function movePlanet(direction){
   const previous = planets[planetIndex];
+  track.style.setProperty('--last-shade', previous.style.getPropertyValue('--planet'));
   planetIndex = (planetIndex + direction + planets.length) % planets.length;
   track.style.setProperty('--direction',direction);
   planets.forEach((card,i) => {
@@ -425,4 +426,8 @@ new IntersectionObserver(([entry]) => {
   paletteVisible = entry.isIntersecting;
   scheduleOrbit();
 },{threshold:.45}).observe(track);
+track.parentElement.querySelectorAll('.palette-arrow').forEach(button => {
+  button.hidden = false;
+  button.addEventListener('click', () => movePlanet(Number(button.dataset.step)));
+});
 controls.hidden = false;
