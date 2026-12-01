@@ -94,19 +94,28 @@
   <div class="section-inner rsvp-layout">
     <div class="guest-star"><span aria-hidden="true">☾ ✦ ☽</span><h2 id="rsvp-title">Ваша звезда на нашем небе</h2><p>Будете с нами 6 августа?</p><p data-copy="deadline">Срок ответа сообщим ближе к дате.</p></div>
     <form id="guest-form" aria-describedby="form-status">
-      <fieldset id="guest-fields" disabled>
+      <fieldset id="guest-fields">
         <legend class="sr-only">Подтверждение присутствия</legend>
-        <label for="guest-name">Имя и фамилия</label>
-        <input id="guest-name" name="name" autocomplete="name" title="Введите имя и фамилию через пробел" required maxlength="100" placeholder="Имя и фамилия">
-        <fieldset class="choices"><legend>Сможете прийти?</legend>
-          <label><input type="radio" name="attendance" value="yes" required> С радостью буду</label>
-          <label><input type="radio" name="attendance" value="no"> К сожалению, не смогу</label>
-        </fieldset>
-        <div id="captcha"></div><textarea id="reply-message" aria-label="Текст ответа для молодожёнов" rows="3" readonly hidden></textarea><button id="share-reply" type="button" class="button" hidden>Поделиться ответом</button>
-        <button class="button primary" id="send" type="submit" disabled>Отправить ответ <span aria-hidden="true">↗</span></button>
+        <div class="reply-choice" role="group" aria-label="Сможете прийти?">
+          <button type="button" value="yes">С радостью приду</button>
+          <button type="button" value="no">К сожалению, не смогу</button>
+        </div>
+        <input type="hidden" name="attendance" value="">
+        <div id="positive-reply" hidden>
+          <div class="reply-entry">
+            <label class="sr-only" for="guest-name">Имя и фамилия</label>
+            <input id="guest-name" name="name" autocomplete="name" required disabled maxlength="100" placeholder="Имя и фамилия">
+            <button id="send" type="submit" aria-label="Отправить ответ" title="Отправить ответ" disabled>↑</button>
+          </div>
+          <div id="captcha"></div>
+          <textarea id="reply-message" aria-label="Текст ответа для молодожёнов" rows="3" readonly hidden></textarea>
+          <button id="share-reply" type="button" class="button" hidden>Поделиться ответом</button>
+        </div>
+        <p id="decline-reply" tabindex="-1" hidden>Нам очень жаль, что ты не сможешь прийти.</p>
+        <button id="change-reply" type="button" hidden>Изменить ответ</button>
       </fieldset>
       <div class="reply-dust" aria-hidden="true"></div>
-      <p id="form-status" role="status" aria-live="polite">Приём ответов пока закрыт.</p>
+      <p id="form-status" role="status" aria-live="polite" hidden></p>
     </form>
     <details class="evening-plan">
       <summary>Программа и рассадка</summary>
