@@ -374,7 +374,6 @@ initRsvp();
 
 const track = document.getElementById('planet-track');
 const controls = document.querySelector('.planet-controls');
-const [prevPlanet, nextPlanet] = controls.querySelectorAll('button');
 const planets = [...track.children];
 let planetIndex = 0;
 let orbitTimer;
@@ -405,8 +404,6 @@ planets.forEach((card,i) => {
   card.classList.toggle('current',i === 0);
   card.setAttribute('aria-hidden',String(i !== 0));
 });
-prevPlanet.onclick = () => movePlanet(-1);
-nextPlanet.onclick = () => movePlanet(1);
 track.onkeydown = event => {
   if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
   event.preventDefault();
