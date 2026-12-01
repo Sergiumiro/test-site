@@ -155,8 +155,6 @@ h2,.farewell{font-size:clamp(25px,6.8vw,33px);line-height:1.22}
 .planet-track h3{margin:0 0 8px;font:normal 24px var(--display);color:#f3d9a8}
 .planet-track p{margin:0;color:#f0e2ca;font-size:17px}
 .planet-controls{display:flex;gap:16px;justify-content:center;align-items:center;font-size:15px}
-.planet-controls button{width:44px;height:44px;color:#ecd3a4;font-size:25px;border:1px solid #927d56;border-radius:50%;background:#102534}
-.planet-controls button:disabled{opacity:.35}
 .reply-dust{position:relative;height:0;pointer-events:none}
 .reply-dust span{position:absolute;left:45%;top:0;color:#f2cc7d;opacity:0;animation:reply-spark 2.6s ease-out both}
 .reply-dust.falling span{color:#abc3da}
@@ -172,7 +170,7 @@ nav a{position:relative;border:0;border-radius:4px;background:#172932}
 nav a::before,nav a::after{content:"";position:absolute;width:30px;height:18px;background:var(--nav-corner) center/contain no-repeat;pointer-events:none}
 nav a::before{top:2px;left:2px}
 nav a::after{bottom:2px;right:2px;transform:rotate(180deg)}
-:root{--nav-corner:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiAyNSI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2ZhZjcxIiBzdHJva2Utd2lkdGg9Ii45Ij48cGF0aCBkPSJNMyAyM1YxMlEzIDMgMTIgM0g0ME01IDE4UTYgOSAxNCA4UTIxIDggMjAgNFExOCAxIDE2IDUiLz48L2c+PHBhdGggZmlsbD0iI2VmZDA5NCIgZD0iTTggM1E5IDggMTQgOVE5IDEwIDggMTVRNyAxMCAyIDlRNyA4IDggM1oiLz48L3N2Zz4=")}
+:root{--nav-corner:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCAyOCI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWZiYzY2IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMyAyNVYxMVEzIDMgMTIgM0g0NE02IDE3UTcgOSAxNSA4UTIyIDggMjEgNCIvPjxwYXRoIGQ9Ik0yNSA2aDciIHN0cm9rZS13aWR0aD0iMS4yIi8+PC9nPjxwYXRoIGZpbGw9IiNmZmU1YWIiIGQ9Ik05IDJRMTAgNyAxNSA5UTEwIDEwIDkgMTZROCAxMCAzIDlROCA3IDkgMloiLz48Y2lyY2xlIGN4PSIzNiIgY3k9IjYiIHI9IjEuMiIgZmlsbD0iI2ZmZDg5MSIvPjwvc3ZnPg==")}
 
 nav a{min-height:54px}
 nav a::before,nav a::after{width:clamp(39px,10vw,46px);height:26px}
