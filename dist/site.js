@@ -174,7 +174,7 @@ const topCardSection = document.getElementById('top');
 const deck = document.createElement('div');
 deck.className = 'invitation-deck';
 const pages = [opener,document.querySelector('.reverse-lettering'), ...document.querySelectorAll('#main > .section:not([hidden])')];
-const symbols = {'open-invitation':'✦',details:'☉',venue:'⌖',dress:'☽',gallery:'✷',wishes:'❀',rsvp:'♡',contact:'✉'};
+const symbols = {'open-invitation':'✦',details:'☉',venue:'⌖',dress:'☽',gallery:'✷',wishes:'❀',rsvp:'♡',contact:'✉',program:'☷',seating:'✧'};
 const cards = pages.map(page => {
   const card = document.createElement('div');
   card.className = 'information-card';
@@ -196,6 +196,21 @@ let opened = false;
 function stackPose(depth) {
   return depth === 0 ? 'none' : 'translateY(-' + Math.min(depth,5)*.24 + '%) rotate(-' + Math.min(depth,5)*1.7 + 'deg) scale(' + (1-Math.min(depth,5)*.011) + ')';
 }
+function fitCardContent() {
+  const page = pages[index];
+  if (!page || page === opener) return;
+  const card = cards[index];
+  const style = getComputedStyle(card);
+  const available = card.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+  page.style.zoom = '1';
+  const height = page.offsetHeight;
+  if (height > available && available > 0) page.style.zoom = String(available / height);
+}
+window.addEventListener('resize',fitCardContent);
+document.fonts.ready.then(fitCardContent);
+new MutationObserver(fitCardContent).observe(deck.querySelector('#guest-form'), {
+  subtree:true,childList:true,attributes:true,attributeFilter:['hidden']
+});
 function arrange(number) {
   index = (number + cards.length) % cards.length;
   cards.forEach((card,i) => {
@@ -206,6 +221,7 @@ function arrange(number) {
     card.classList.toggle('stack-back',depth !== 0);
     card.inert = depth !== 0;
   });
+  fitCardContent();
   cards[index].append(paging);
   paging.hidden = index === 0;
   paging.querySelector('span').textContent = 'Карта ' + (index+1) + ' из ' + cards.length;
@@ -404,18 +420,14 @@ const choice = form.querySelector('.reply-choice');
 const attendance = form.elements.attendance;
 const positive = document.getElementById('positive-reply');
 const decline = document.getElementById('decline-reply');
-const change = document.getElementById('change-reply');
 let started = false;
 function selectReply(value) {
   attendance.value = value;
   choice.hidden = !!value;
   positive.hidden = value !== 'yes';
   decline.hidden = value !== 'no';
-  change.hidden = !value;
   nameField.disabled = positive.hidden;
   status.hidden = positive.hidden;
-  document.getElementById('reply-message').hidden = true;
-  document.getElementById('share-reply').hidden = true;
   if (value === 'yes') {
     nameField.focus({preventScroll:true});
     if (!started) { started = true; initRsvp(); }
@@ -428,7 +440,6 @@ function selectReply(value) {
   }
 }
 choice.querySelectorAll('button').forEach(button => button.addEventListener('click', () => selectReply(button.value)));
-change.addEventListener('click', () => selectReply(''));
 function validateFullName() {
   const valid = nameField.value.trim().split(/\s+/).filter(part => /\p{L}/u.test(part)).length >= 2;
   nameField.setCustomValidity(!nameField.value || valid ? '' : 'Введите имя и фамилию через пробел.');
@@ -456,7 +467,6 @@ let token = '';
 let pending = false;
 let sent = false;
 function updateSend() {
-  change.disabled = pending || sent;
   send.disabled = (replyMode === 'webhook' && !token) || pending || sent;
 }
 function clearToken() {
@@ -475,15 +485,21 @@ form.addEventListener('submit', async event => {
     const name = String(data.get('name')).trim();
     if (!name) { status.textContent = 'Укажите ваше имя.'; return; }
     const message = name + (data.get('attendance') === 'yes' ? ' — с радостью приду на свадьбу!' : ' — к сожалению, не смогу прийти на свадьбу.');
-    const output = document.getElementById('reply-message');
-    output.hidden = false;
-    output.value = message;
-    status.textContent = 'Перешлите этот текст Сергею или Юлии в вашем чате.';
-    const shareButton = document.getElementById('share-reply');
-    shareButton.hidden = !navigator.share;
-    shareButton.onclick = async () => {
-      try { await navigator.share({text: output.value}); } catch {}
-    };
+    pending = true;
+    updateSend();
+    try {
+      if (navigator.share) {
+        await navigator.share({text:message});
+        status.textContent = 'Спасибо за ответ!';
+      } else {
+        await navigator.clipboard.writeText(message);
+        status.textContent = 'Ответ скопирован. Отправьте его молодожёнам в чате.';
+      }
+      sent = true;
+      fields.hidden = true;
+    } catch (error) {
+      status.textContent = error.name === 'AbortError' ? '' : 'Отправьте подтверждение молодожёнам в вашем чате.';
+    } finally { pending = false; updateSend(); }
     return;
   }
   pending = true;
