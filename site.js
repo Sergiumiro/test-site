@@ -49,17 +49,18 @@ let nextPhrase;
 let musicPlaying = false;
 let audioRequest = 0;
 
+// Eight-bar lounge swing in F, with rootless piano voicings and a walking bass.
 const score = [
-  [[50, 57, 65, 69], [77, 76, 74, 69]],
-  [[46, 53, 62, 65], [72, 74, 77, 74]],
-  [[53, 60, 65, 69], [81, 79, 77, 72]],
-  [[48, 55, 62, 64], [76, 74, 72, 67]],
-  [[50, 57, 65, 69], [74, 77, 81, 84]],
-  [[46, 53, 62, 65], [82, 81, 77, 74]],
-  [[43, 50, 58, 62], [79, 77, 74, 70]],
-  [[45, 52, 61, 64], [76, 73, 74, null]],
+  {chord:[57,62,64,67], bass:[41,45,48,46], lead:[72,69,67,65]},
+  {chord:[55,58,62,65], bass:[43,46,50,49], lead:[67,69,70,null]},
+  {chord:[58,62,64,69], bass:[48,43,46,40], lead:[74,72,69,67]},
+  {chord:[57,60,62,65], bass:[41,45,48,49], lead:[69,null,67,65]},
+  {chord:[57,60,64,67], bass:[50,45,48,44], lead:[72,76,74,null]},
+  {chord:[55,59,64,65], bass:[43,47,50,49], lead:[71,69,67,65]},
+  {chord:[55,58,62,65], bass:[43,46,50,47], lead:[70,74,72,69]},
+  {chord:[58,61,64,69], bass:[48,43,46,40], lead:[67,69,67,null]},
 ];
-const beat = .68;
+const beat = 60 / 88;
 const phraseLength = score.length * beat * 4;
 
 function pianoNote(midi, start, strength, duration) {
@@ -80,13 +81,28 @@ function pianoNote(midi, start, strength, duration) {
 
 function scheduleMusic() {
   if (nextPhrase > audioContext.currentTime + 1.25) return;
-  for (const [bar, [harmony, melody]] of score.entries()) {
+  for (const [bar, {chord, bass, lead}] of score.entries()) {
     const start = nextPhrase + bar * beat * 4;
-    [0, 1, 2, 3, 2, 1].forEach((note, index) => {
-      pianoNote(harmony[note], start + index * beat * 2 / 3, index === 0 ? .052 : .033, 1.85);
+    bass.forEach((note,i) => {
+      const t = start + i * beat;
+      const string = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      string.type = 'triangle';
+      string.frequency.value = 440 * 2 ** ((note - 69) / 12);
+      gain.gain.setValueAtTime(.0001,t);
+      gain.gain.exponentialRampToValueAtTime(.13,t+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+beat*.88);
+      string.connect(gain).connect(volume);
+      string.start(t);
+      string.stop(t+beat*.90);
     });
-    melody.forEach((note, index) => {
-      if (note !== null) pianoNote(note, start + [0, 1, 2.25, 3.1][index] * beat, .105 - index * .012, 1.7);
+    const accents = bar % 2 ? [2/3, 2.5] : [1, 2+2/3];
+    for (const accent of accents) {
+      chord.forEach((note,i) => pianoNote(note,start+accent*beat+i*.009,.046,.33));
+    }
+    const phrasing = bar % 2 ? [0, 1+2/3, 2, 3+2/3] : [2/3, 1, 2, 2+2/3];
+    lead.forEach((note,i) => {
+      if (note !== null) pianoNote(note,start+phrasing[i]*beat,.092,[.46,.38,.55,.31][i]);
     });
   }
   nextPhrase += phraseLength;
