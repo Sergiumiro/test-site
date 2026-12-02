@@ -212,6 +212,8 @@ async function showCard(number) {
   incomingContent.style.opacity = '0';
   const previous = index;
   const reverseStep = number === previous-1;
+  deck.classList.toggle('is-dealing-back', reverseStep);
+  deck.classList.add('is-dealing');
   const traveller = reverseStep ? cards[target] : cards[previous];
   const before = cards.map(card => card.style.transform);
   const partner = reverseStep ? cards[previous] : cards[target];
@@ -242,6 +244,7 @@ async function showCard(number) {
     moving.push(glide);
     await glide.finished;
   } finally {
+    deck.classList.remove('is-dealing','is-dealing-back');
     moving.forEach(animation => animation.cancel());
     cards[previous].hidden = true;
     cards[previous].style.zIndex = '0';

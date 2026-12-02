@@ -281,3 +281,19 @@ body:has(.invitation-deck) main{min-height:0;overflow:hidden}
 body:has(.invitation-deck) .invitation-footer{display:block;position:relative;padding:4px 58px max(6px,env(safe-area-inset-bottom)) 8px}
 .invitation-footer .footer-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0}
 .footer-nav a{min-height:34px}
+
+@keyframes near-back-deal{
+  0%,100%{transform:translateY(-.24%) rotate(-1.7deg) scale(.989)}
+  45%{transform:translate(1%,1%) rotate(1deg) scale(.997)}
+  76%{transform:translate(-.6%,-.5%) rotate(-3.2deg) scale(.982)}
+}
+@keyframes far-back-deal{
+  0%,100%{transform:translateY(-1.2%) rotate(-8.5deg) scale(.945)}
+  56%{transform:translate(.7%,-.3%) rotate(-4.2deg) scale(.968)}
+  82%{transform:translate(-.5%,-1.4%) rotate(-9.1deg) scale(.943)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .invitation-deck.is-dealing::before{animation:near-back-deal 940ms ease-in-out both}
+  .invitation-deck.is-dealing::after{animation:far-back-deal 940ms ease-in-out both}
+  .invitation-deck.is-dealing-back::before,.invitation-deck.is-dealing-back::after{animation-direction:reverse}
+}
