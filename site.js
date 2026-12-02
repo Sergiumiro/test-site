@@ -250,7 +250,13 @@ function unlockInvitation() {
     if (!document.hidden) void setMusic(true);
   }
 }
-opener.addEventListener('click',event => { if (event.detail === 0) { unlockInvitation(); showCard(1); } });
+let ignoreClickUntil = 0;
+deck.addEventListener('click',event => {
+  if (changing || performance.now() < ignoreClickUntil || event.target.closest('a,button:not(.deck-cover),input,label,textarea,form,details,.planet-carousel,.map-frame')) return;
+  if (window.getSelection()?.toString()) return;
+  unlockInvitation();
+  showCard(index+1);
+});
 const [back,next] = paging.querySelectorAll('button');
 back.onclick = () => showCard(index-1);
 next.onclick = () => showCard(index+1);
@@ -267,7 +273,8 @@ function endSwipe(x,y) {
   swipe = null;
   if (!start || start.index !== index || changing) return;
   const down = y-start.y;
-  if (down < 55 || down < Math.abs(x-start.x)*1.4) return;
+  if (down < 40 || down < Math.abs(x-start.x)*1.3) return;
+  ignoreClickUntil = performance.now() + 450;
   unlockInvitation();
   showCard(index+1);
 }
@@ -278,6 +285,14 @@ deck.addEventListener('touchstart',event => {
     startSwipe(event.target,point.clientX,point.clientY);
   }
 },{passive:true});
+deck.addEventListener('touchmove',event => {
+  if (!swipe || event.touches.length !== 1) return;
+  const point = event.touches[0];
+  const dy = point.clientY-swipe.y;
+  const dx = Math.abs(point.clientX-swipe.x);
+  if (dy < -6 || dx > Math.max(12,dy)) { swipe = null; return; }
+  if (dy > 4 && dy > dx*1.3 && event.cancelable) event.preventDefault();
+},{passive:false});
 deck.addEventListener('touchend',event => {
   if (!event.touches.length) {
     const point = event.changedTouches[0];
@@ -288,7 +303,6 @@ deck.addEventListener('touchcancel',() => { swipe = null; });
 deck.addEventListener('pointerdown',event => {
   if (event.pointerType === 'mouse' && event.button === 0) {
     startSwipe(event.target,event.clientX,event.clientY);
-    if (swipe) deck.setPointerCapture(event.pointerId);
   }
 });
 deck.addEventListener('pointerup',event => {
