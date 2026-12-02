@@ -259,7 +259,9 @@ nav a:focus-visible{outline:0;background:#344552;text-decoration:underline;text-
 .footer-nav a{min-height:36px;padding:4px 2px;background:transparent;color:#e5cc9d;font-size:14px}
 .footer-nav a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 
-.invitation-deck::before,.invitation-deck::after{content:none}
+.invitation-deck::before,.invitation-deck::after{inset:0;border-radius:20px;pointer-events:none;background-color:#081f2c}
+.invitation-deck::before{z-index:2;transform:translateY(-.24%) rotate(-1.7deg) scale(.989)}
+.invitation-deck::after{z-index:1;transform:translateY(-1.2%) rotate(-8.5deg) scale(.945)}
 .invitation-deck>.stack-back{position:absolute;inset:0;width:100%;height:100%;min-height:0;overflow:hidden;pointer-events:none}
 .information-card{background-color:#081f2c}
 .card-mark{position:absolute;top:15px;left:16px;display:grid;place-items:center;width:30px;height:30px;border:1px solid #aa8a52;border-radius:50%;background:#081f2c;color:#edca89;font:20px/1 Georgia,serif}
