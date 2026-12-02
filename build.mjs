@@ -10,11 +10,12 @@ export async function build(root = new URL('./', import.meta.url)) {
     jpg: 'image/jpeg',
     jpeg: 'image/jpeg',
     png: 'image/png',
+    svg: 'image/svg+xml',
     webp: 'image/webp',
     ttf: 'font/ttf',
   };
   for (const filename of await readdir(new URL('images/', dist))) {
-    if (/^[\p{L}\p{N}_.-]+\.(?:png|jpe?g|webp)$/iu.test(filename)) files.push('images/' + filename);
+    if (/^[\p{L}\p{N}_.-]+\.(?:png|jpe?g|webp|svg)$/iu.test(filename)) files.push('images/' + filename);
   }
   const assets = {};
   for (const file of files) {
