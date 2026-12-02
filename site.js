@@ -250,13 +250,49 @@ function unlockInvitation() {
     if (!document.hidden) void setMusic(true);
   }
 }
-opener.addEventListener('click',() => { unlockInvitation(); showCard(1); });
+opener.addEventListener('click',event => { if (event.detail === 0) { unlockInvitation(); showCard(1); } });
 const [back,next] = paging.querySelectorAll('button');
 back.onclick = () => showCard(index-1);
 next.onclick = () => showCard(index+1);
-deck.addEventListener('click',event => {
-  if (!opened || event.target.closest('button,a,input,label,textarea,form,details,.planet-carousel,.map-frame')) return;
-  if (!window.getSelection()?.toString()) showCard(index+1);
+let swipe = null;
+function startSwipe(target,x,y) {
+  swipe = null;
+  if (changing || target.closest('a,button:not(.deck-cover),input,label,textarea,form,details,.planet-carousel,.map-frame')) return;
+  const panel = target.closest('.section,.reverse-lettering');
+  if (panel && panel.scrollTop > 1) return;
+  swipe = {x,y,index};
+}
+function endSwipe(x,y) {
+  const start = swipe;
+  swipe = null;
+  if (!start || start.index !== index || changing) return;
+  const down = y-start.y;
+  if (down < 55 || down < Math.abs(x-start.x)*1.4) return;
+  unlockInvitation();
+  showCard(index+1);
+}
+deck.addEventListener('touchstart',event => {
+  swipe = null;
+  if (event.touches.length === 1) {
+    const point = event.touches[0];
+    startSwipe(event.target,point.clientX,point.clientY);
+  }
+},{passive:true});
+deck.addEventListener('touchend',event => {
+  if (!event.touches.length) {
+    const point = event.changedTouches[0];
+    endSwipe(point.clientX,point.clientY);
+  }
+},{passive:true});
+deck.addEventListener('touchcancel',() => { swipe = null; });
+deck.addEventListener('pointerdown',event => {
+  if (event.pointerType === 'mouse' && event.button === 0) {
+    startSwipe(event.target,event.clientX,event.clientY);
+    if (swipe) deck.setPointerCapture(event.pointerId);
+  }
+});
+deck.addEventListener('pointerup',event => {
+  if (event.pointerType === 'mouse') endSwipe(event.clientX,event.clientY);
 });
 document.querySelectorAll('.footer-nav a,.scroll-details').forEach(link => link.addEventListener('click',event => {
   const target = pages.findIndex(page => '#'+page.id === link.hash);
