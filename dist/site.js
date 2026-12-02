@@ -183,8 +183,7 @@ function arrange(number) {
   index = (number + cards.length) % cards.length;
   cards.forEach((card,i) => {
     const depth = (i-index+cards.length)%cards.length;
-    card.hidden = depth !== 0;
-    card.style.zIndex = depth === 0 ? '4' : '0';
+    card.style.zIndex = cards.length-depth;
     card.style.transform = stackPose(depth);
     card.classList.toggle('stack-back',depth !== 0);
     card.inert = depth !== 0;
@@ -210,38 +209,30 @@ async function showCard(number) {
   const reverseStep = number === previous-1;
   const traveller = reverseStep ? cards[target] : cards[previous];
   const before = cards.map(card => card.style.transform);
-  const partner = reverseStep ? cards[previous] : cards[target];
+  const oldDepths = cards.map(card => card.style.zIndex);
   arrange(target);
-  cards[previous].hidden = false;
   const after = cards.map(card => card.style.transform);
   const moving = [];
+  const down = 'translate(3%,88%) rotate(9deg) scale(.96)';
   const animate = (card,from,to,ms) => card.animate([{transform:from},{transform:to}],{
     duration:ms,easing:'cubic-bezier(.36,.03,.22,1)',fill:'both'
   });
   try {
-    const partnerIndex = cards.indexOf(partner);
-    partner.style.zIndex = '4';
-    moving.push(animate(partner,before[partnerIndex],after[partnerIndex],940));
+    cards.forEach((card,i) => {
+      if (card !== traveller) moving.push(animate(card,before[i],after[i],940));
+    });
     const pos = cards.indexOf(traveller);
-    const startLayer = reverseStep ? '0' : '5';
-    const endLayer = reverseStep ? '5' : '0';
-    // Change stacking order only below the visible deck, on the same timeline as motion.
-    const distance = document.querySelector('main').getBoundingClientRect().bottom
-      - deck.getBoundingClientRect().top + deck.offsetWidth * .25 + 32;
-    const below = 'translate3d(3%,' + Math.ceil(distance) + 'px,0) rotate(8deg) scale(.96)';
-    const glide = traveller.animate([
-      {transform:before[pos],zIndex:startLayer,offset:0,easing:'cubic-bezier(.45,0,.4,1)'},
-      {transform:below,zIndex:startLayer,offset:.5},
-      {transform:below,zIndex:endLayer,offset:.5,easing:'cubic-bezier(.38,0,.22,1)'},
-      {transform:after[pos],zIndex:endLayer,offset:1}
-    ],{duration:940,fill:'both'});
-    moving.push(glide);
-    await glide.finished;
+    traveller.style.zIndex = reverseStep ? oldDepths[pos] : cards.length+1;
+    const slide = animate(traveller,before[pos],down,520);
+    moving.push(slide);
+    await slide.finished;
+    traveller.style.zIndex = reverseStep ? cards.length+1 : 0;
+    const tuck = animate(traveller,down,after[pos],550);
+    moving.push(tuck);
+    await tuck.finished;
   } finally {
     moving.forEach(animation => animation.cancel());
-    cards[previous].hidden = true;
-    cards[previous].style.zIndex = '0';
-    cards[target].style.zIndex = '4';
+    traveller.style.zIndex = cards.length-((cards.indexOf(traveller)-index+cards.length)%cards.length);
     changing = false;
   }
 }
