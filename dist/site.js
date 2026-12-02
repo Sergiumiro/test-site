@@ -16,6 +16,14 @@ function setLink(id, value, allowed) {
   } catch {}
 }
 setLink('route-link', config.routeUrl, ['https:']);
+const routeLink = document.getElementById('route-link');
+const mobileMaps = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const route = new URL(routeLink.href);
+if (mobileMaps && route.hostname === 'yandex.ru' && route.searchParams.has('rtext')) {
+  routeLink.href = 'yandexmaps://maps.yandex.ru/' + route.search;
+  routeLink.removeAttribute('target');
+}
 setLink('contact-link', config.contactUrl, ['https:', 'tel:', 'mailto:']);
 
 if (config.photos.length) {
