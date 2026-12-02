@@ -300,6 +300,6 @@ body:has(.invitation-deck) .invitation-footer{display:block;position:relative;pa
 
 .invitation-deck{--art:url("images/night-engraving.jpg")}
 .information-card{background-image:linear-gradient(180deg,#041c2c0d,#041c2c66 36%,#041c2c66 68%,#041c2c14),var(--art);background-size:cover;background-position:center}
-.swipe-hand{display:block;width:60px;height:82px;margin:6px auto 0;background:url("images/star-swipe-glove.png") center/contain no-repeat;opacity:.6;transform:rotate(35deg);pointer-events:none}
-@keyframes glove-swipe-down{0%,34%,100%{opacity:0;transform:translateY(-16px) rotate(35deg)}7%{opacity:.6}25%{opacity:.6;transform:translateY(30px) rotate(35deg)}33%{opacity:0;transform:translateY(34px) rotate(35deg)}}
+.swipe-hand{display:block;width:80px;height:108px;margin:6px auto 0;background:url("images/star-swipe-glove.png") center/contain no-repeat;opacity:.6;transform:rotate(35deg);pointer-events:none}
+@keyframes glove-swipe-down{0%,34%,100%{opacity:0;transform:translateY(-20px) rotate(35deg)}7%{opacity:.6}25%{opacity:.6;transform:translateY(39px) rotate(35deg)}33%{opacity:0;transform:translateY(44px) rotate(35deg)}}
 @media(prefers-reduced-motion:no-preference){.information-card:not([inert]) .swipe-hand{animation:glove-swipe-down 6s ease-in-out infinite}}
