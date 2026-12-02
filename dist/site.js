@@ -175,6 +175,7 @@ paging.className = 'card-paging';
 paging.innerHTML = '<button type="button" aria-label="Предыдущая карта">‹</button><span aria-live="polite"></span><button type="button" aria-label="Следующая карта">›</button>';
 let index = 0;
 let changing = false;
+let textReveal;
 let opened = false;
 function stackPose(depth) {
   return depth === 0 ? 'none' : 'translateY(-' + Math.min(depth,5)*.24 + '%) rotate(-' + Math.min(depth,5)*1.7 + 'deg) scale(' + (1-Math.min(depth,5)*.011) + ')';
@@ -206,6 +207,9 @@ async function showCard(number) {
   const target = (number+cards.length)%cards.length;
   if (target === index || reducedMotion.matches) { arrange(target); return; }
   changing = true;
+  textReveal?.cancel();
+  const incomingContent = pages[target];
+  incomingContent.style.opacity = '0';
   const previous = index;
   const reverseStep = number === previous-1;
   const traveller = reverseStep ? cards[target] : cards[previous];
@@ -242,6 +246,12 @@ async function showCard(number) {
     cards[previous].hidden = true;
     cards[previous].style.zIndex = '0';
     cards[target].style.zIndex = '4';
+    incomingContent.style.removeProperty('opacity');
+    if (!reducedMotion.matches) {
+      textReveal = incomingContent.animate([{opacity:0},{opacity:1}],{
+        duration:550, easing:'ease-out'
+      });
+    }
     changing = false;
   }
 }
